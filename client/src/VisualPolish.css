@@ -1479,7 +1479,7 @@ html:not([data-theme="light"]) #root .fleet-browse-page .fleet-browse-content::b
 
 
 /* ================================================================
-   Dubai x Australia Grand Touring — final visual direction
+   Dubai Grand Touring — final visual direction
    A warm Gulf evening, a coastal road, and a private collection.
    Presentation only: routes, data, booking, CRM and WhatsApp stay intact.
    ================================================================ */
@@ -1519,7 +1519,7 @@ html:not([data-theme="light"]) #root .site-header .desktop-nav button { color: #
 html[data-theme="light"] #root .site-header .desktop-nav button { color: #215267; }
 #root .brand-lockup::after { background: var(--zv-aqua); }
 
-/* The hero now reads like a Dubai arrival opening into an Australian road trip. */
+/* The hero now reads like a considered Dubai arrival. */
 #root .hero-cinematic {
   background-color: var(--zv-night) !important;
   min-height: min(820px, calc(100svh - 72px));
@@ -1577,7 +1577,7 @@ html[data-theme="light"] #root .vehicle-card-title { color: #143849 !important; 
 html:not([data-theme="light"]) #root .card-rate__value { color: #e4c48d; }
 html[data-theme="light"] #root .card-rate__value { color: #9a5e40; }
 
-/* Fleet is now a showroom map: quiet grid, strong coastal count, generous white space. */
+/* Fleet is now a Dubai showroom map: quiet grid, strong count, generous white space. */
 #root .fleet-browse-page {
   background: linear-gradient(180deg, #0a171e 0%, #102d3a 38%, #0b1720 100%) !important;
 }
@@ -1612,4 +1612,58 @@ html[data-theme="light"] #root .detail-booking-section { background: linear-grad
   #root .fleet-browse-content { padding-bottom: 96px; }
   #root .master-vehicle-card { flex-basis: calc(100vw - 44px); }
   html[data-theme="light"] #root .mobile-menu { background: linear-gradient(145deg, #f8f2e8, #d8eae7) !important; }
+}
+
+
+/* Final day-mode contrast pass: readable Dubai showroom surfaces, never pale-on-pale. */
+html[data-theme="light"] #root :is(.fleet-section, .editorial-section, .delivery-section, .home-faq-section, .journal-preview-section, .contact-section) :is(p, span, small, label, dt, dd) {
+  color: #244858;
+}
+html[data-theme="light"] #root :is(.fleet-section, .editorial-section, .delivery-section, .home-faq-section, .journal-preview-section, .contact-section) :is(.section-heading > p, .editorial-copy > p, .delivery-card p, .faq-answer, .journal-card p) {
+  color: #315b69 !important;
+}
+html[data-theme="light"] #root :is(.featured-vehicle-card, .master-vehicle-card, .vehicle-card, .journal-card) :is(p, span, small, dt, dd, .card-spec-item small) {
+  color: #315b69 !important;
+}
+html[data-theme="light"] #root :is(.featured-vehicle-card, .master-vehicle-card, .vehicle-card, .journal-card) :is(h2, h3, h4, .vehicle-name, .card-title, strong) {
+  color: #123d50 !important;
+}
+html[data-theme="light"] #root .fleet-browse-page :is(.fleet-browse-toolbar h2, .fleet-browse-hero-copy h1, .brand-name-bar strong) {
+  color: #123d50 !important;
+}
+html[data-theme="light"] #root .fleet-browse-page :is(.fleet-browse-hero-copy > p:last-child, .fleet-browse-toolbar p, .fleet-name-search input, .fleet-name-search input::placeholder) {
+  color: #315b69 !important;
+}
+html[data-theme="light"] #root .fleet-browse-page .brand-filter-rail {
+  background: linear-gradient(145deg, rgba(255,252,246,.98), rgba(218,235,232,.96)) !important;
+  border-color: rgba(31,83,99,.24) !important;
+}
+html[data-theme="light"] #root .brand-cards.brand-logo-rail > a {
+  background: linear-gradient(145deg, #fffaf1, #dcebe8) !important;
+  border-color: rgba(31,83,99,.2) !important;
+}
+html[data-theme="light"] #root .brand-cards.brand-logo-rail > a > small,
+html[data-theme="light"] #root .brand-cards.brand-logo-rail > a > .brand-filter-model-count {
+  color: #16465a !important;
+}
+html[data-theme="light"] #root :is(.button-outline, .fleet-all-link) {
+  color: #174b5e !important;
+  border-color: rgba(31,83,99,.42) !important;
+  background: rgba(255,252,247,.72) !important;
+}
+html[data-theme="light"] #root .fleet-name-search {
+  background: rgba(255,252,247,.94) !important;
+  border-color: rgba(31,83,99,.32) !important;
+}
+html[data-theme="light"] #root .fleet-name-search svg { color: #a86447 !important; }
+html[data-theme="light"] #root .fleet-browse-count {
+  background: rgba(255,252,247,.58) !important;
+  border-color: rgba(31,83,99,.28) !important;
+}
+html[data-theme="light"] #root .fleet-browse-count small { color: #315b69 !important; }
+html[data-theme="light"] #root .detail-booking-section :is(p, span, small, label, dt, dd) { color: #244858 !important; }
+html[data-theme="light"] #root .detail-booking-section :is(h2, h3, strong) { color: #123d50 !important; }
+html[data-theme="light"] #root .mobile-menu {
+  color: #173f50 !important;
+  border-color: rgba(31,83,99,.2) !important;
 }

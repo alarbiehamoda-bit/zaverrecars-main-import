@@ -148,7 +148,7 @@ export default function Home() {
             <span className="hero-annotation__index">01 / 03</span>
             <span className="hero-annotation__rule" aria-hidden="true" />
             <div><small>PRIVATE GARAGE</small><strong>DUBAI / UAE</strong></div>
-            <div><small>ARRIVAL, CONSIDERED</small><strong>BY ENQUIRY</strong></div>
+            <div><small>YOUR ARRIVAL, CONSIDERED</small><strong>BY RESERVATION</strong></div>
           </aside>
         </div>
       </section>
@@ -164,7 +164,7 @@ export default function Home() {
 
         <div id="brands" className="brand-catalogue fleet-showroom">
             <div className="model-browser">
-              <div><p className="eyebrow">SHOWROOM NAVIGATION</p><p>Choose a marque to open its full collection, or view every current ZAVERRE vehicle.</p></div>
+              <div><p className="eyebrow">DUBAI SHOWROOM</p><p>Choose a marque to explore its collection, or view every vehicle currently available from ZAVERRE.</p></div>
               <button className="button button-outline fleet-all-link" onClick={() => navigate("/cars")}>VIEW ALL CARS <ArrowDownRight size={17} /></button>
             </div>
             <BrandFilterRail activeBrand="" brands={managedBrands} vehicles={vehicleCatalog} prioritizeVisibleLogos onSelect={(brandName) => navigate(brandName === "All" ? "/cars" : `/cars/${brandRouteSlug(brandName)}`)} />
@@ -176,7 +176,7 @@ export default function Home() {
         <div className="editorial-copy">
           <GoldRule label="THE ZAVERRE APPROACH" />
           <h2>Less noise.<br /><em>More arrival.</em></h2>
-          <p>ZAVERRE brings together an individual selection of luxury and exotic vehicles with direct, attentive enquiry handling. Choose the car. We’ll handle the occasion.</p>
+          <p>ZAVERRE brings together a considered selection of luxury and exotic vehicles with direct, attentive assistance in Dubai. Choose the car. We’ll take care of the occasion.</p>
           <div className="principle-grid">
             <div><ShieldCheck size={20} /><strong>Considered collection</strong><span>Every car is individually presented from the supplied catalogue.</span></div>
             <div><Sparkles size={20} /><strong>Direct assistance</strong><span>Use WhatsApp or call ZAVERRE for tailored availability.</span></div>
