@@ -1476,3 +1476,140 @@ html:not([data-theme="light"]) #root .fleet-browse-page .fleet-browse-content {
 html:not([data-theme="light"]) #root .fleet-browse-page .fleet-browse-content::before {
   background: radial-gradient(circle at 8% 8%, rgba(211, 163, 107, .08), transparent 23%), radial-gradient(circle at 92% 31%, rgba(61, 135, 161, .08), transparent 26%);
 }
+
+
+/* ================================================================
+   Dubai x Australia Grand Touring — final visual direction
+   A warm Gulf evening, a coastal road, and a private collection.
+   Presentation only: routes, data, booking, CRM and WhatsApp stay intact.
+   ================================================================ */
+:root {
+  --zv-coast-navy: #0b2736;
+  --zv-coast-blue: #2f7180;
+  --zv-desert: #d6b784;
+  --zv-sand: #f1e5d2;
+  --zv-clay: #a86447;
+  --zv-aqua: #9ad1cf;
+  --zv-night: #0a1116;
+  --zv-night-panel: #101d24;
+}
+
+/* A calmer, more architectural shell. */
+html:not([data-theme="light"]) body { background: #0a1116 !important; color: #f4eee5; }
+html[data-theme="light"] body { background: #f3eee7 !important; color: #173746; }
+#root .site-header,
+#root .fleet-browse-header,
+#root .detail-header {
+  backdrop-filter: blur(20px) saturate(135%);
+  min-height: 72px;
+  box-shadow: 0 12px 34px rgba(3, 15, 22, .18), inset 0 -1px 0 rgba(255,255,255,.06);
+}
+html:not([data-theme="light"]) #root :is(.site-header, .fleet-browse-header, .detail-header) {
+  background: linear-gradient(100deg, rgba(7,17,23,.97), rgba(13,39,51,.9) 62%, rgba(28,53,55,.82)) !important;
+  border-bottom-color: rgba(154,209,207,.2) !important;
+}
+html[data-theme="light"] #root :is(.site-header, .fleet-browse-header, .detail-header) {
+  background: linear-gradient(100deg, rgba(249,246,239,.96), rgba(225,239,236,.94) 62%, rgba(246,231,210,.9)) !important;
+  border-bottom-color: rgba(31,75,88,.2) !important;
+}
+#root .site-header .desktop-nav button,
+#root .fleet-browse-header .header-book,
+#root .detail-header-actions button { letter-spacing: .12em; }
+html:not([data-theme="light"]) #root .site-header .desktop-nav button { color: #b9d0ce; }
+html[data-theme="light"] #root .site-header .desktop-nav button { color: #215267; }
+#root .brand-lockup::after { background: var(--zv-aqua); }
+
+/* The hero now reads like a Dubai arrival opening into an Australian road trip. */
+#root .hero-cinematic {
+  background-color: var(--zv-night) !important;
+  min-height: min(820px, calc(100svh - 72px));
+}
+#root .hero-cinematic::before {
+  background:
+    linear-gradient(90deg, rgba(5,14,20,.97) 0%, rgba(8,26,35,.86) 35%, rgba(11,35,42,.3) 67%, rgba(165,93,56,.28) 100%),
+    linear-gradient(0deg, rgba(5,15,20,.86), transparent 52%);
+}
+#root .hero-cinematic::after {
+  background: radial-gradient(ellipse at 80% 16%, rgba(214,183,132,.34), transparent 30%), linear-gradient(180deg, rgba(38,102,110,.08), transparent 55%);
+}
+#root .hero-cinematic .hero-layout { max-width: 1540px; min-height: 650px; }
+#root .hero-cinematic .hero-copy h1 { font-size: clamp(58px, 7.2vw, 116px); line-height: .8; }
+#root .hero-cinematic .hero-copy h1 em { color: var(--zv-desert); }
+#root .hero-cinematic .hero-brand { color: var(--zv-aqua); letter-spacing: .24em; }
+#root .hero-cinematic .section-kicker span { color: var(--zv-desert); }
+#root .hero-cinematic .hero-copy > p:not(.hero-brand) { color: #d2ded9; max-width: 520px; }
+#root .hero-cinematic .hero-cta .button { border-radius: 999px; min-height: 49px; }
+#root .hero-cinematic .hero-cta .button-gold { background: linear-gradient(135deg, #e1c08a, #b77a54) !important; border-color: rgba(255,238,203,.55); }
+#root .hero-cinematic .hero-contact--call { background: rgba(10,37,49,.76); border-color: rgba(154,209,207,.4); }
+#root .hero-cinematic .hero-annotation { border-left-color: rgba(154,209,207,.5); }
+#root .hero-cinematic .hero-annotation strong { color: #f4e5ce; }
+#root .hero-cinematic .hero-annotation small { color: var(--zv-aqua); }
+
+/* Sections use coastal bands instead of one continuous dark slab. */
+html:not([data-theme="light"]) #root :is(.featured-vehicles-section, .fleet-section, .editorial-section, .delivery-section, .home-faq-section, .journal-preview-section, .contact-section) {
+  background: linear-gradient(135deg, #0b1820 0%, #102b38 54%, #172b2d 100%) !important;
+}
+html[data-theme="light"] #root :is(.featured-vehicles-section, .fleet-section, .editorial-section, .delivery-section, .home-faq-section, .journal-preview-section, .contact-section) {
+  background: linear-gradient(135deg, #f8f2e8 0%, #dcebea 56%, #c9ddd9 100%) !important;
+}
+#root .section-kicker span, #root .eyebrow { color: var(--zv-aqua); }
+html[data-theme="light"] #root .section-kicker span, html[data-theme="light"] #root .eyebrow { color: #236178; }
+#root .section-kicker i { background: var(--zv-clay); }
+html[data-theme="light"] #root :is(.section-heading h2, .editorial-copy h2, .contact-section h2) { color: #143849; }
+html[data-theme="light"] #root :is(.section-heading h2 em, .editorial-copy h2 em, .contact-section h2 em) { color: #9b5d3f; }
+
+/* Cards: dark private showroom in night mode, pale stone and ocean ink in day mode. */
+html:not([data-theme="light"]) #root :is(.featured-vehicle-card, .master-vehicle-card, .vehicle-card, .journal-card) {
+  background: linear-gradient(152deg, #173746 0%, #102832 62%, #0b171e 100%) !important;
+  border-color: rgba(154,209,207,.26) !important;
+  box-shadow: 0 20px 46px rgba(1,10,15,.28), inset 0 1px 0 rgba(255,255,255,.08) !important;
+}
+html[data-theme="light"] #root :is(.featured-vehicle-card, .master-vehicle-card, .vehicle-card, .journal-card) {
+  background: linear-gradient(152deg, #fffaf2 0%, #e8eee9 62%, #d6e6e1 100%) !important;
+  border-color: rgba(28,79,92,.2) !important;
+  box-shadow: 0 16px 34px rgba(30,68,76,.14), inset 0 1px 0 rgba(255,255,255,.7) !important;
+}
+html:not([data-theme="light"]) #root .vehicle-card-title { color: #f3eee5 !important; }
+html[data-theme="light"] #root .vehicle-card-title { color: #143849 !important; }
+#root .vehicle-brand-ribbon { border-radius: 12px; }
+#root .card-actions .card-book { border-radius: 999px; }
+#root .card-rate { border-top-color: rgba(154,209,207,.24); }
+html:not([data-theme="light"]) #root .card-rate__value { color: #e4c48d; }
+html[data-theme="light"] #root .card-rate__value { color: #9a5e40; }
+
+/* Fleet is now a showroom map: quiet grid, strong coastal count, generous white space. */
+#root .fleet-browse-page {
+  background: linear-gradient(180deg, #0a171e 0%, #102d3a 38%, #0b1720 100%) !important;
+}
+html[data-theme="light"] #root .fleet-browse-page {
+  background: linear-gradient(180deg, #f8f3eb 0%, #dcebe8 42%, #eef2ec 100%) !important;
+}
+#root .fleet-browse-hero {
+  background: linear-gradient(112deg, rgba(9,29,40,.95), rgba(36,91,101,.64) 54%, rgba(175,99,66,.34)) !important;
+}
+html[data-theme="light"] #root .fleet-browse-hero {
+  background: linear-gradient(112deg, rgba(245,239,228,.98), rgba(190,220,216,.78) 54%, rgba(231,194,157,.52)) !important;
+}
+#root .fleet-browse-hero::before { background-image: linear-gradient(rgba(154,209,207,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(154,209,207,.08) 1px, transparent 1px); background-size: 84px 84px; }
+#root .fleet-browse-count span { background: linear-gradient(135deg, #b7e0dc, #e2bd83 65%, #bd7452); background-clip: text; -webkit-background-clip: text; }
+#root .fleet-name-search { border-radius: 999px; }
+#root .fleet-browse-page .brand-filter-rail { border-radius: 24px; }
+
+/* Warm details panel: a private concierge rather than a generic checkout. */
+html:not([data-theme="light"]) #root .detail-booking-section { background: linear-gradient(135deg, #0b1c25, #153f4a 60%, #663d2e) !important; }
+html[data-theme="light"] #root .detail-booking-section { background: linear-gradient(135deg, #f8f1e6, #d8eae6 60%, #ebcbae) !important; }
+#root .detail-quick-actions .button, #root .detail-reservation-panel .button { border-radius: 999px; }
+#root .detail-price-panel { border-left-color: rgba(154,209,207,.46); }
+
+/* Mobile: thumb-friendly controls and a single-column grand-tour rhythm. */
+@media (max-width: 760px) {
+  #root .hero-cinematic { min-height: auto; }
+  #root .hero-cinematic .hero-layout { min-height: 0; padding-bottom: 28px; }
+  #root .hero-cinematic .hero-copy h1 { font-size: clamp(54px, 15vw, 78px); }
+  #root .hero-cinematic .hero-annotation { margin-top: 18px; padding-left: 14px; }
+  #root .hero-cinematic .hero-cta .button { flex: 1 1 100%; }
+  #root .fleet-browse-hero { min-height: 310px; }
+  #root .fleet-browse-content { padding-bottom: 96px; }
+  #root .master-vehicle-card { flex-basis: calc(100vw - 44px); }
+  html[data-theme="light"] #root .mobile-menu { background: linear-gradient(145deg, #f8f2e8, #d8eae7) !important; }
+}
