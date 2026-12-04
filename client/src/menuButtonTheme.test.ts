@@ -13,7 +13,7 @@ describe("mobile menu button theme", () => {
   });
 
   it("includes a direct Home action inside the three-line mobile menu", () => {
-    expect(menuSource).toContain('onClick={() => goHome()}>الرئيسية<ChevronRight size={18} /></button>');
+    expect(menuSource).toContain('isArabic ? "الرئيسية" : "Home"');
     expect(menuSource).toContain('className="mobile-menu public-mobile-menu"');
   });
 

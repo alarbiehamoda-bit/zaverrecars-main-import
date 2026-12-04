@@ -9,6 +9,7 @@ import { FirstBookingCoupon } from "@/components/FirstBookingCoupon";
 import { BookingIntentDialog, type BookingIntentSubject } from "@/components/BookingIntentDialog";
 import { DirhamMark } from "@/components/DirhamMark";
 import { PublicMobileMenu } from "@/components/PublicMobileMenu";
+import { HeaderToggles } from "@/components/HeaderToggles";
 import { useTheme } from "@/contexts/ThemeContext";
 import { useCmsContent, whatsappHref } from "@/hooks/useCmsContent";
 import { useManagedVehicleCatalog } from "@/hooks/useManagedVehicleCatalog";
@@ -264,6 +265,7 @@ export default function VehicleDetail() {
           <span>ZAVERRE</span>
         </div>
         <div className="detail-header-actions">
+          <HeaderToggles />
           <PublicMobileMenu onBook={() => openBookingIntent()} />
           <button type="button" onClick={returnToOrigin} aria-label="Return to the fleet. Press again promptly to return home.">ALL BRANDS</button>
         </div>

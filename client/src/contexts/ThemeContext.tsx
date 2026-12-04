@@ -20,23 +20,26 @@ interface ThemeProviderProps {
 
 export function ThemeProvider({
   children,
-  defaultTheme: _defaultTheme = "dark",
-  initialTheme: _initialTheme,
-  switchable: _switchable = false,
+  defaultTheme = "dark",
+  initialTheme,
+  switchable = true,
 }: ThemeProviderProps) {
-  // ZAVERRE is dark-only. Keep legacy props for SSR compatibility, but never
-  // allow an old cookie or device preference to restore the retired light mode.
-  const [theme] = useState<Theme>("dark");
+  const [theme, setTheme] = useState<Theme>(initialTheme ?? defaultTheme);
 
   useEffect(() => {
     const root = document.documentElement;
-    root.dataset.theme = "dark";
-    root.classList.add("dark");
+    const saved = window.localStorage.getItem(THEME_COOKIE);
+    if (saved === "light" || saved === "dark") setTheme(saved);
+    root.dataset.theme = theme;
+    root.classList.toggle("dark", theme === "dark");
+    root.classList.toggle("light", theme === "light");
     root.classList.remove("theme-transitioning");
-  }, []);
+    root.style.colorScheme = theme;
+    window.localStorage.setItem(THEME_COOKIE, theme);
+  }, [theme]);
 
   return (
-    <ThemeContext.Provider value={{ theme, toggleTheme: undefined, switchable: false }}>
+    <ThemeContext.Provider value={{ theme, toggleTheme: switchable ? () => setTheme(current => current === "dark" ? "light" : "dark") : undefined, switchable }}>
       {children}
     </ThemeContext.Provider>
   );

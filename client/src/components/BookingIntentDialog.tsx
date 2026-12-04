@@ -2,6 +2,7 @@ import { CalendarDays, MapPin, MessageCircle } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { trpc } from "@/lib/trpc";
+import { useLanguage } from "@/contexts/LanguageContext";
 import "./BookingIntentDialog.css";
 
 export type BookingIntentSubject = {
@@ -25,6 +26,12 @@ export function BookingIntentDialog({ open, onOpenChange, subject, whatsappNumbe
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
+  const { isArabic } = useLanguage();
+  const copy = isArabic ? {
+    title: "خطّط لطلبك", description: "شارك المواعيد المناسبة لـ", saved: "سيتم حفظ طلبك بأمان لفريق ZAVERRE ثم فتح WhatsApp مع رقم مرجعي للمتابعة.", name: "الاسم الكامل", phone: "رقم WhatsApp", email: "البريد الإلكتروني", optional: "اختياري", pickup: "تاريخ الاستلام المفضل", returnDate: "تاريخ الإرجاع المفضل", delivery: "طريقة الاستلام أو التوصيل", confirm: "يتم التأكيد مع ZAVERRE", hotel: "الفندق أو السكن", airport: "المطار", other: "موقع آخر", continue: "المتابعة إلى WhatsApp", skip: "المتابعة دون تفاصيل",
+  } : {
+    title: "Plan your enquiry", description: "Share your preferred timing for", saved: "Your enquiry is saved securely for the ZAVERRE team, then opened in WhatsApp with a tracking reference.", name: "Your name", phone: "WhatsApp number", email: "Email address", optional: "Optional", pickup: "Preferred pickup date", returnDate: "Preferred return date", delivery: "Delivery or collection", confirm: "To confirm with ZAVERRE", hotel: "Hotel or residence", airport: "Airport", other: "Other location", continue: "CONTINUE TO WHATSAPP", skip: "CONTINUE WITHOUT DETAILS",
+  };
 
   useEffect(() => {
     if (!open) return;
@@ -82,24 +89,24 @@ export function BookingIntentDialog({ open, onOpenChange, subject, whatsappNumbe
   };
 
   return <Dialog open={open} onOpenChange={onOpenChange}>
-    <DialogContent className="booking-intent-dialog" dir="rtl">
+    <DialogContent className="booking-intent-dialog" dir={isArabic ? "rtl" : "ltr"}>
       <DialogHeader>
-        <DialogTitle><CalendarDays size={21} /> خطّط لطلبك</DialogTitle>
-        <DialogDescription>شارك المواعيد المناسبة لـ <strong>{subject.label}</strong>. سيتم حفظ طلبك بأمان لفريق ZAVERRE ثم فتح WhatsApp مع رقم مرجعي للمتابعة.</DialogDescription>
+        <DialogTitle><CalendarDays size={21} /> {copy.title}</DialogTitle>
+        <DialogDescription>{copy.description} <strong>{subject.label}</strong>. {copy.saved}</DialogDescription>
       </DialogHeader>
       <form className="booking-intent-form" onSubmit={(event) => { event.preventDefault(); void continueToWhatsapp(true); }}>
         <div className="booking-intent-customer-grid">
-          <label>الاسم الكامل<input value={fullName} onChange={(event) => setFullName(event.target.value)} placeholder="اختياري" autoComplete="name" /></label>
-          <label>رقم WhatsApp<input value={phone} onChange={(event) => setPhone(event.target.value)} placeholder="اختياري" autoComplete="tel" inputMode="tel" /></label>
+          <label>{copy.name}<input value={fullName} onChange={(event) => setFullName(event.target.value)} placeholder={copy.optional} autoComplete="name" /></label>
+          <label>{copy.phone}<input value={phone} onChange={(event) => setPhone(event.target.value)} placeholder={copy.optional} autoComplete="tel" inputMode="tel" /></label>
         </div>
-        <label>البريد الإلكتروني<input type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="اختياري" autoComplete="email" /></label>
+        <label>{copy.email}<input type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder={copy.optional} autoComplete="email" /></label>
         <div className="booking-intent-date-grid">
-          <label>تاريخ الاستلام المفضل<input type="date" value={pickupDate} onChange={(event) => setPickupDate(event.target.value)} /></label>
-          <label>تاريخ الإرجاع المفضل<input type="date" value={returnDate} min={pickupDate || undefined} onChange={(event) => setReturnDate(event.target.value)} /></label>
+          <label>{copy.pickup}<input type="date" value={pickupDate} onChange={(event) => setPickupDate(event.target.value)} /></label>
+          <label>{copy.returnDate}<input type="date" value={returnDate} min={pickupDate || undefined} onChange={(event) => setReturnDate(event.target.value)} /></label>
         </div>
-        <label className="booking-intent-location"><span><MapPin size={15} /> طريقة الاستلام أو التوصيل</span><select value={deliveryPreference} onChange={(event) => setDeliveryPreference(event.target.value)}><option value="To confirm with ZAVERRE">يتم التأكيد مع ZAVERRE</option><option value="Hotel or residence">الفندق أو السكن</option><option value="Airport">المطار</option><option value="Other location">موقع آخر</option></select></label>
-        <button className="button button-gold" type="submit"><MessageCircle size={17} /> المتابعة إلى WhatsApp</button>
-        <button className="booking-intent-skip" type="button" onClick={() => void continueToWhatsapp(false)} disabled={createLead.isPending}>المتابعة دون تفاصيل</button>
+        <label className="booking-intent-location"><span><MapPin size={15} /> {copy.delivery}</span><select value={deliveryPreference} onChange={(event) => setDeliveryPreference(event.target.value)}><option value="To confirm with ZAVERRE">{copy.confirm}</option><option value="Hotel or residence">{copy.hotel}</option><option value="Airport">{copy.airport}</option><option value="Other location">{copy.other}</option></select></label>
+        <button className="button button-gold" type="submit"><MessageCircle size={17} /> {copy.continue}</button>
+        <button className="booking-intent-skip" type="button" onClick={() => void continueToWhatsapp(false)} disabled={createLead.isPending}>{copy.skip}</button>
       </form>
     </DialogContent>
   </Dialog>;

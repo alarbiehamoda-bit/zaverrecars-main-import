@@ -37,6 +37,15 @@
   min-height: 38px;
 }
 
+#root .header-toggles { align-items: center; display: inline-flex; gap: 7px; }
+#root .language-toggle { align-items: center; background: rgba(250,242,228,.06); border: 1px solid rgba(225,200,164,.42); border-radius: 999px; color: #f4e3ca; display: inline-flex; font-size: 10px; font-weight: 800; gap: 5px; justify-content: center; min-height: 38px; min-width: 42px; padding: 0 9px; transition: background 160ms, border-color 160ms, transform 160ms; }
+#root .language-toggle:hover, #root .language-toggle:focus-visible { background: rgba(255,245,229,.14); border-color: rgba(255,230,192,.74); transform: translateY(-1px); }
+#root .mobile-menu-toggles { border-bottom: 1px solid rgba(199,167,120,.2); display: flex; justify-content: flex-start; padding: 2px 8px 12px; }
+#root .mobile-menu-toggles .header-toggles { width: 100%; }
+html[data-theme="light"] #root .language-toggle { background: rgba(255,252,247,.9); border-color: rgba(124,78,51,.38); color: #543527; }
+html[data-theme="light"] #root .mobile-menu-toggles { border-color: rgba(114,75,53,.2); }
+@media (max-width: 760px) { #root .site-header .header-toggles, #root .fleet-browse-header .header-toggles { display: none; } #root .header-toggles { gap: 6px; } #root .language-toggle, #root .theme-toggle { min-height: 36px; } }
+
 /* Home hero: stronger editorial rhythm and a more deliberate focal layer. */
 #root .hero-cinematic {
   background-color: var(--zv-ink);

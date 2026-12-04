@@ -11,7 +11,7 @@ const identityStyles = readFileSync(new URL("./IdentityRefinement.css", import.m
 
 describe("public mobile navigation", () => {
   it("keeps one accessible menu implementation with all public destinations", () => {
-    expect(menuSource).toContain('aria-label="التنقل في الموقع"');
+    expect(menuSource).toContain('aria-label={isArabic ? "التنقل في الموقع" : "Mobile navigation"}');
     expect(menuSource).toContain('navigate("/")');
     expect(menuSource).toContain('navigate("/cars")');
     expect(menuSource).toContain('zaverre.home-section');

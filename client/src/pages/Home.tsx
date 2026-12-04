@@ -25,6 +25,7 @@ import { BrandFilterRail, VehicleCard } from "@/components/VehicleSystem";
 import { FirstBookingCoupon } from "@/components/FirstBookingCoupon";
 import { BookingIntentDialog, type BookingIntentSubject } from "@/components/BookingIntentDialog";
 import { PublicMobileMenu } from "@/components/PublicMobileMenu";
+import { HeaderToggles } from "@/components/HeaderToggles";
 import { useTheme } from "@/contexts/ThemeContext";
 import { vehicleAssetUrl } from "@/lib/vehicleAssets";
 import { vehicleSlug } from "@/lib/vehicleDetail";
@@ -123,6 +124,7 @@ export default function Home() {
           <button onClick={() => scrollTo("contact")}>Contact</button>
         </nav>
         <div className="header-actions">
+          <HeaderToggles />
           <PublicMobileMenu onBook={openGeneralEnquiry} />
           <button className="header-book" onClick={openGeneralEnquiry}>احجز الآن <ArrowDownRight size={16} /></button>
         </div>

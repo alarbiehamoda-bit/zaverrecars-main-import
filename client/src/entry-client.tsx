@@ -18,9 +18,17 @@ import "./DesignCompletion.css";
 import "./VisualPolish.css";
 
 const queryClient = new QueryClient({ defaultOptions: { queries: { staleTime: 30_000 } } });
-document.documentElement.dataset.theme = "dark";
-document.documentElement.classList.add("dark");
-document.documentElement.classList.remove("theme-transitioning");
+const savedTheme = window.localStorage.getItem("zaverre_theme");
+const initialTheme = savedTheme === "light" || savedTheme === "dark" ? savedTheme : "dark";
+const savedLanguage = window.localStorage.getItem("zaverre_language");
+const initialLanguage = savedLanguage === "en" ? "en" : "ar";
+document.documentElement.dataset.theme = initialTheme;
+document.documentElement.lang = initialLanguage;
+document.documentElement.dir = initialLanguage === "ar" ? "rtl" : "ltr";
+document.documentElement.dataset.language = initialLanguage;
+document.documentElement.classList.toggle("dark", initialTheme === "dark");
+document.documentElement.classList.toggle("light", initialTheme === "light");
+document.documentElement.style.colorScheme = initialTheme;
 const isAdminRoute = () => window.location.pathname.startsWith("/admin");
 const isUnauthorizedError = (error: unknown) => error instanceof TRPCClientError && error.message === UNAUTHED_ERR_MSG;
 const redirectToLoginIfUnauthorized = (error: unknown) => {
@@ -61,6 +69,6 @@ const trpcClient = trpc.createClient({
 
 const rawState = (window as Window & { __RQ_STATE__?: unknown }).__RQ_STATE__;
 const state = rawState ? superjson.deserialize(rawState as any) as DehydratedState : undefined;
-const app = <trpc.Provider client={trpcClient} queryClient={queryClient}><QueryClientProvider client={queryClient}><HydrationBoundary state={state}><Router><App /></Router></HydrationBoundary></QueryClientProvider></trpc.Provider>;
+const app = <trpc.Provider client={trpcClient} queryClient={queryClient}><QueryClientProvider client={queryClient}><HydrationBoundary state={state}><Router><App initialTheme={initialTheme} /></Router></HydrationBoundary></QueryClientProvider></trpc.Provider>;
 const root = document.getElementById("root")!;
 if (root.firstChild) hydrateRoot(root, app, { identifierPrefix: "zaverre-" }); else createRoot(root).render(app);
