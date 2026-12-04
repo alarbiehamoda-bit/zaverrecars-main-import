@@ -104,7 +104,7 @@ describe("vehicle detail helpers", () => {
 
   it("uses direct reservation contact on detail pages instead of an inline booking form", () => {
     expect(detailPageSource).toContain("detail-reservation-panel");
-    expect(detailPageSource).toContain("WHATSAPP ZAVERRE");
+    expect(detailPageSource).toContain("تواصل عبر WhatsApp");
     expect(detailPageSource).not.toContain('className="detail-booking-form"');
     expect(detailPageSource).not.toContain("createBooking.mutate");
   });

@@ -6,7 +6,9 @@ const source = readFileSync(resolve(process.cwd(), "client/src/components/Bookin
 
 describe("booking intent dialog", () => {
   it("captures the lead before opening WhatsApp and includes a tracking reference", () => {
-    expect(source).toContain("CONTINUE TO WHATSAPP");
+    expect(source).toContain("المتابعة إلى WhatsApp");
+    expect(source).toContain("Preferred pickup date");
+    expect(source).toContain('value="Hotel or residence"');
     expect(source).toContain("window.open");
     expect(source).toContain("trpc.vehicle.createBooking.useMutation");
     expect(source).toContain("trackingId");

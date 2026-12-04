@@ -44,20 +44,20 @@ export function PublicMobileMenu({ onBook }: PublicMobileMenuProps) {
         type="button"
         className="menu-button"
         onClick={() => setOpen((value) => !value)}
-        aria-label={open ? "Close menu" : "Open menu"}
+        aria-label={open ? "إغلاق القائمة" : "فتح القائمة"}
         aria-expanded={open}
         aria-controls={menuId}
       >
         {open ? <X size={21} /> : <Menu size={21} />}
       </button>
       {open && typeof document !== "undefined" && createPortal(
-        <nav id={menuId} className="mobile-menu public-mobile-menu" aria-label="Mobile navigation">
-          <button type="button" onClick={() => goHome()}>Home<ChevronRight size={18} /></button>
-          <button type="button" onClick={goFleet}>Fleet<ChevronRight size={18} /></button>
-          <button type="button" onClick={() => goHome("brands")}>Brands<ChevronRight size={18} /></button>
-          <button type="button" onClick={() => goHome("about")}>About<ChevronRight size={18} /></button>
-          <button type="button" onClick={() => goHome("contact")}>Contact<ChevronRight size={18} /></button>
-          {onBook && <button type="button" className="button button-gold mt-4" onClick={() => { setOpen(false); onBook(); }}>BOOK YOUR CAR <ArrowDownRight size={17} /></button>}
+        <nav id={menuId} className="mobile-menu public-mobile-menu" aria-label="التنقل في الموقع" dir="rtl">
+          <button type="button" onClick={() => goHome()}>الرئيسية<ChevronRight size={18} /></button>
+          <button type="button" onClick={goFleet}>الأسطول<ChevronRight size={18} /></button>
+          <button type="button" onClick={() => goHome("brands")}>العلامات<ChevronRight size={18} /></button>
+          <button type="button" onClick={() => goHome("about")}>عن ZAVERRE<ChevronRight size={18} /></button>
+          <button type="button" onClick={() => goHome("contact")}>تواصل معنا<ChevronRight size={18} /></button>
+          {onBook && <button type="button" className="button button-gold mt-4" onClick={() => { setOpen(false); onBook(); }}>احجز سيارتك <ArrowDownRight size={17} /></button>}
         </nav>,
         document.body,
       )}

@@ -116,7 +116,7 @@ export function VehicleCard({ vehicle, onDetails, onBook, className = "", imageL
     return value ? [{ ...specification, value }] : [];
   });
   const managedFacts = vehicle.cardPresentation?.facts?.length ? vehicle.cardPresentation.facts : undefined;
-  const ctaLabel = vehicle.cardPresentation?.ctaLabel || "BOOK NOW";
+  const ctaLabel = vehicle.cardPresentation?.ctaLabel || "احجز الآن";
   const displayedBrand = brandBadge?.brandName || vehicle.brand;
   const displayedBrandLogo = brandBadge?.logoUrl ?? vehicle.brandLogoUrl;
 

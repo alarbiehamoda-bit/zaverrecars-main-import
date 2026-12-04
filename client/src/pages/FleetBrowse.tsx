@@ -103,7 +103,7 @@ export default function FleetBrowse() {
   return <main id="main-content" className={`fleet-browse-page${theme === "light" ? " zaverre-day" : ""}`}>
     <header className="fleet-browse-header">
       <div className="brand-lockup" aria-label="ZAVERRE"><ZaverreMark className="brand-mark" /><span>ZAVERRE</span></div>
-      <div className="fleet-header-actions"><PublicMobileMenu onBook={() => openBookingIntent()} /><button className="header-book" onClick={() => openBookingIntent()}>BOOK NOW <ArrowDownRight size={16} /></button></div>
+      <div className="fleet-header-actions"><PublicMobileMenu onBook={() => openBookingIntent()} /><button className="header-book" onClick={() => openBookingIntent()}>احجز الآن <ArrowDownRight size={16} /></button></div>
     </header>
     {activeBrand && <section className="brand-name-bar" aria-label={`${activeBrand} brand name`}><strong>{activeBrand}</strong></section>}
     <section className={`fleet-browse-hero${activeBrand ? " fleet-browse-hero--brand" : ""}`}>

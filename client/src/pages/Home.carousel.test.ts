@@ -26,7 +26,7 @@ describe("unified vehicle system safeguards", () => {
     expect(fleetSource).toContain('brandBadge={activeBrand ? { brandName: activeBrand, logoUrl: activeBrandMeta?.logoUrl } : undefined}');
     expect(systemSource).toContain("VERIFIED SOURCE");
     expect(systemSource).toContain("TEMPORARILY UNAVAILABLE");
-    expect(systemSource).toContain("BOOK NOW");
+    expect(systemSource).toContain("احجز الآن");
     expect(systemSource).toContain("VIEW DETAILS + PHOTOS");
     expect(systemSource).not.toContain("WHATSAPP ENQUIRY");
   });

@@ -19,13 +19,13 @@ export function FirstBookingCoupon() {
   };
 
   return <>
-    <button className="first-booking-coupon" type="button" onClick={() => setOpen(true)} aria-label="Get 10 percent off your first booking">
-      <BadgePercent size={19} /><span><b>10% OFF</b><small>FIRST BOOKING</small></span>
+    <button className="first-booking-coupon" type="button" onClick={() => setOpen(true)} aria-label="احصل على خصم 10٪ على أول حجز">
+      <BadgePercent size={19} /><span><b>خصم 10٪</b><small>أول حجز</small></span>
     </button>
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogContent className="coupon-dialog">
-        <DialogHeader><DialogTitle><Ticket size={22} /> First booking, <em>10% off.</em></DialogTitle><DialogDescription>Register once with your phone number to receive a private code for your first confirmed booking.</DialogDescription></DialogHeader>
-        {issuedCode ? <div className="coupon-issued"><Check size={22} /><p>Your code</p><strong>{issuedCode}</strong><span>Use this code when you contact ZAVERRE. A project-owner alert has also been sent.</span></div> : alreadyIssued ? <div className="coupon-issued coupon-issued--existing"><Ticket size={22} /><p>This phone number already has a first-booking coupon.</p><span>Please use the code previously provided by ZAVERRE.</span></div> : <form className="coupon-form" onSubmit={submit}><label>FULL NAME<input value={fullName} onChange={(event) => setFullName(event.target.value)} minLength={2} required /></label><label>PHONE NUMBER<input value={phone} onChange={(event) => setPhone(event.target.value)} inputMode="tel" minLength={7} required /></label><label>EMAIL <span>OPTIONAL</span><input value={email} onChange={(event) => setEmail(event.target.value)} type="email" /></label>{requestCoupon.error ? <p className="coupon-error">{requestCoupon.error.message}</p> : null}<button type="submit" disabled={requestCoupon.isPending}>{requestCoupon.isPending ? <><Loader2 size={16} /> CHECKING</> : "GET MY 10% CODE"}</button><small>One coupon per phone number. Terms and final availability are confirmed by ZAVERRE.</small></form>}
+      <DialogContent className="coupon-dialog" dir="rtl">
+        <DialogHeader><DialogTitle><Ticket size={22} /> أول حجز، <em>خصم 10٪.</em></DialogTitle><DialogDescription>سجّل رقم هاتفك مرة واحدة للحصول على رمز خاص لأول حجز مؤكد.</DialogDescription></DialogHeader>
+        {issuedCode ? <div className="coupon-issued"><Check size={22} /><p>رمز الخصم الخاص بك</p><strong>{issuedCode}</strong><span>استخدم هذا الرمز عند التواصل مع ZAVERRE. تم إرسال تنبيه للفريق أيضاً.</span></div> : alreadyIssued ? <div className="coupon-issued coupon-issued--existing"><Ticket size={22} /><p>رقم الهاتف هذا لديه رمز خصم لأول حجز بالفعل.</p><span>يرجى استخدام الرمز الذي أرسلته ZAVERRE سابقاً.</span></div> : <form className="coupon-form" onSubmit={submit}><label>الاسم الكامل<input value={fullName} onChange={(event) => setFullName(event.target.value)} minLength={2} required /></label><label>رقم الهاتف<input value={phone} onChange={(event) => setPhone(event.target.value)} inputMode="tel" minLength={7} required /></label><label>البريد الإلكتروني <span>اختياري</span><input value={email} onChange={(event) => setEmail(event.target.value)} type="email" /></label>{requestCoupon.error ? <p className="coupon-error">تعذر إرسال الطلب حالياً. يرجى المحاولة مرة أخرى.</p> : null}<button type="submit" disabled={requestCoupon.isPending}>{requestCoupon.isPending ? <><Loader2 size={16} /> جارٍ التحقق</> : "احصل على رمز خصم 10٪"}</button><small>رمز واحد لكل رقم هاتف. يؤكد فريق ZAVERRE الشروط والتوافر النهائي.</small></form>}
       </DialogContent>
     </Dialog>
   </>;

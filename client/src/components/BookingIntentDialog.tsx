@@ -82,24 +82,24 @@ export function BookingIntentDialog({ open, onOpenChange, subject, whatsappNumbe
   };
 
   return <Dialog open={open} onOpenChange={onOpenChange}>
-    <DialogContent className="booking-intent-dialog">
+    <DialogContent className="booking-intent-dialog" dir="rtl">
       <DialogHeader>
-        <DialogTitle><CalendarDays size={21} /> Plan your enquiry</DialogTitle>
-        <DialogDescription>Share your preferred timing for <strong>{subject.label}</strong>. Your enquiry is saved securely for the ZAVERRE team, then opened in WhatsApp with a tracking reference.</DialogDescription>
+        <DialogTitle><CalendarDays size={21} /> خطّط لطلبك</DialogTitle>
+        <DialogDescription>شارك المواعيد المناسبة لـ <strong>{subject.label}</strong>. سيتم حفظ طلبك بأمان لفريق ZAVERRE ثم فتح WhatsApp مع رقم مرجعي للمتابعة.</DialogDescription>
       </DialogHeader>
       <form className="booking-intent-form" onSubmit={(event) => { event.preventDefault(); void continueToWhatsapp(true); }}>
         <div className="booking-intent-customer-grid">
-          <label>Your name<input value={fullName} onChange={(event) => setFullName(event.target.value)} placeholder="Optional" autoComplete="name" /></label>
-          <label>WhatsApp number<input value={phone} onChange={(event) => setPhone(event.target.value)} placeholder="Optional" autoComplete="tel" inputMode="tel" /></label>
+          <label>الاسم الكامل<input value={fullName} onChange={(event) => setFullName(event.target.value)} placeholder="اختياري" autoComplete="name" /></label>
+          <label>رقم WhatsApp<input value={phone} onChange={(event) => setPhone(event.target.value)} placeholder="اختياري" autoComplete="tel" inputMode="tel" /></label>
         </div>
-        <label>Email address<input type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="Optional" autoComplete="email" /></label>
+        <label>البريد الإلكتروني<input type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="اختياري" autoComplete="email" /></label>
         <div className="booking-intent-date-grid">
-          <label>Preferred pickup date<input type="date" value={pickupDate} onChange={(event) => setPickupDate(event.target.value)} /></label>
-          <label>Preferred return date<input type="date" value={returnDate} min={pickupDate || undefined} onChange={(event) => setReturnDate(event.target.value)} /></label>
+          <label>تاريخ الاستلام المفضل<input type="date" value={pickupDate} onChange={(event) => setPickupDate(event.target.value)} /></label>
+          <label>تاريخ الإرجاع المفضل<input type="date" value={returnDate} min={pickupDate || undefined} onChange={(event) => setReturnDate(event.target.value)} /></label>
         </div>
-        <label className="booking-intent-location"><span><MapPin size={15} /> Delivery or collection</span><select value={deliveryPreference} onChange={(event) => setDeliveryPreference(event.target.value)}><option>To confirm with ZAVERRE</option><option>Hotel or residence</option><option>Airport</option><option>Other location</option></select></label>
-        <button className="button button-gold" type="submit"><MessageCircle size={17} /> CONTINUE TO WHATSAPP</button>
-        <button className="booking-intent-skip" type="button" onClick={() => void continueToWhatsapp(false)} disabled={createLead.isPending}>CONTINUE WITHOUT DETAILS</button>
+        <label className="booking-intent-location"><span><MapPin size={15} /> طريقة الاستلام أو التوصيل</span><select value={deliveryPreference} onChange={(event) => setDeliveryPreference(event.target.value)}><option value="To confirm with ZAVERRE">يتم التأكيد مع ZAVERRE</option><option value="Hotel or residence">الفندق أو السكن</option><option value="Airport">المطار</option><option value="Other location">موقع آخر</option></select></label>
+        <button className="button button-gold" type="submit"><MessageCircle size={17} /> المتابعة إلى WhatsApp</button>
+        <button className="booking-intent-skip" type="button" onClick={() => void continueToWhatsapp(false)} disabled={createLead.isPending}>المتابعة دون تفاصيل</button>
       </form>
     </DialogContent>
   </Dialog>;

@@ -124,7 +124,7 @@ export default function Home() {
         </nav>
         <div className="header-actions">
           <PublicMobileMenu onBook={openGeneralEnquiry} />
-          <button className="header-book" onClick={openGeneralEnquiry}>BOOK NOW <ArrowDownRight size={16} /></button>
+          <button className="header-book" onClick={openGeneralEnquiry}>احجز الآن <ArrowDownRight size={16} /></button>
         </div>
       </header>
 
