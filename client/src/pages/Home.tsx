@@ -142,6 +142,12 @@ export default function Home() {
               <a className="button button-quiet hero-contact hero-contact--call" href={`tel:+${managedContact.whatsappInternational}`} aria-label="Call ZAVERRE directly">CALL US <Phone size={16} /></a>
             </div>
           </div>
+          <aside className="hero-annotation" aria-label="ZAVERRE collection note">
+            <span className="hero-annotation__index">01 / 03</span>
+            <span className="hero-annotation__rule" aria-hidden="true" />
+            <div><small>PRIVATE GARAGE</small><strong>DUBAI / UAE</strong></div>
+            <div><small>ARRIVAL, CONSIDERED</small><strong>BY ENQUIRY</strong></div>
+          </aside>
         </div>
       </section>
 
