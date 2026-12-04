@@ -13,10 +13,10 @@ const themeContextSource = readFileSync(resolve(process.cwd(), "client/src/conte
 const sonnerSource = readFileSync(resolve(process.cwd(), "client/src/components/ui/sonner.tsx"), "utf8");
 
 describe("theme and touch gallery controls", () => {
-  it("exposes the public day/night palette and a real theme toggle", () => {
+  it("keeps the public site on one consistent dark palette", () => {
     expect(appSource).toContain('ThemeProvider defaultTheme="dark"');
-    expect(appSource).toContain("switchable");
-    expect(toggleSource).toContain("Switch to day mode");
+    expect(appSource).toContain("switchable={false}");
+    expect(toggleSource).toContain("useTheme");
     expect(globalStyles).toContain(".detail-header-actions .theme-toggle { display: inline-flex");
     expect(vehicleGlassStyles).toContain("Rebuilt daylight palette");
     expect(vehicleGlassStyles).toContain("#154d80");
@@ -64,8 +64,8 @@ describe("theme and touch gallery controls", () => {
     expect(vehicleGlassStyles).toContain('html[data-theme="light"]');
     expect(globalStyles).toContain(".dark");
     expect(themeContextSource).toContain('THEME_COOKIE = "zaverre_theme"');
-    expect(themeContextSource).toContain("localStorage.getItem(THEME_COOKIE)");
-    expect(themeContextSource).toContain("setTheme(current => current === \"dark\" ? \"light\" : \"dark\")");
+    expect(themeContextSource).not.toContain("localStorage.getItem(THEME_COOKIE)");
+    expect(themeContextSource).not.toContain("setTheme(current => current === \"dark\" ? \"light\" : \"dark\")");
     expect(sonnerSource).toContain('from "@/contexts/ThemeContext"');
     expect(sonnerSource).not.toContain('from "next-themes"');
   });

@@ -55,5 +55,5 @@ function Router() {
 }
 
 export default function App(_props: { initialTheme?: Theme } = {}) {
-  return <ErrorBoundary><ThemeProvider defaultTheme="dark" initialTheme={_props.initialTheme} switchable><LanguageProvider><TooltipProvider><RouteScrollReset /><RouteSeo /><PublicSkipLink /><PublicFloatingContact /><Toaster /><Suspense fallback={<span className="sr-only" aria-live="polite">Loading page</span>}><Router /></Suspense></TooltipProvider></LanguageProvider></ThemeProvider></ErrorBoundary>;
+  return <ErrorBoundary><ThemeProvider defaultTheme="dark" initialTheme="dark" switchable={false}><LanguageProvider><TooltipProvider><RouteScrollReset /><RouteSeo /><PublicSkipLink /><PublicFloatingContact /><Toaster /><Suspense fallback={<span className="sr-only" aria-live="polite">Loading page</span>}><Router /></Suspense></TooltipProvider></LanguageProvider></ThemeProvider></ErrorBoundary>;
 }

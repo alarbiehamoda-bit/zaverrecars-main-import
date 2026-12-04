@@ -1667,3 +1667,45 @@ html[data-theme="light"] #root .mobile-menu {
   color: #173f50 !important;
   border-color: rgba(31,83,99,.2) !important;
 }
+
+
+/* Single-theme lock: Dubai night showroom palette across every public surface. */
+html:not([data-theme="light"]) #root :is(
+  .hero-section, .featured-vehicles-section, .fleet-section, .editorial-section,
+  .delivery-section, .home-faq-section, .journal-preview-section, .contact-section,
+  .vehicle-detail-page, .detail-section
+) {
+  background-color: #0b1820;
+}
+html:not([data-theme="light"]) #root :is(.featured-vehicles-section, .fleet-section, .editorial-section, .delivery-section, .home-faq-section, .journal-preview-section, .contact-section) {
+  background-image: linear-gradient(135deg, #0a1720 0%, #102d3a 56%, #172b2d 100%) !important;
+}
+html:not([data-theme="light"]) #root :is(.editorial-section, .contact-section) {
+  border-color: rgba(154,209,207,.18);
+}
+html:not([data-theme="light"]) #root :is(.section-heading > p, .editorial-copy > p, .delivery-card p, .faq-answer, .journal-card p, .contact-section p) {
+  color: #b8cfcd !important;
+}
+html:not([data-theme="light"]) #root :is(.featured-vehicle-card, .master-vehicle-card, .vehicle-card, .journal-card, .delivery-card, .faq-item) {
+  background: linear-gradient(152deg, #173746 0%, #102832 62%, #0b171e 100%) !important;
+  border-color: rgba(154,209,207,.26) !important;
+}
+html:not([data-theme="light"]) #root :is(.fleet-filter-panel, .filter-holder, .brand-filter-rail, .fleet-name-search) {
+  background: rgba(11,31,40,.88) !important;
+  border-color: rgba(154,209,207,.24) !important;
+}
+html:not([data-theme="light"]) #root :is(.brand-cards.brand-logo-rail > a, .brand-filter-all-button) {
+  background: linear-gradient(145deg, #163a48, #0d222d) !important;
+  border-color: rgba(154,209,207,.26) !important;
+}
+html:not([data-theme="light"]) #root :is(.brand-cards.brand-logo-rail > a > small, .brand-cards.brand-logo-rail > a > .brand-filter-model-count) {
+  color: #dce7df !important;
+}
+html:not([data-theme="light"]) #root :is(.button-outline, .fleet-all-link) {
+  background: rgba(14,46,58,.82) !important;
+  border-color: rgba(154,209,207,.42) !important;
+  color: #d8e8df !important;
+}
+html:not([data-theme="light"]) #root :is(.card-rate__value, .fleet-browse-count span, .detail-price-value strong) {
+  color: #e1bd7f !important;
+}

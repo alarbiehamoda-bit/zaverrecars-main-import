@@ -24,22 +24,23 @@ export function ThemeProvider({
   initialTheme,
   switchable = true,
 }: ThemeProviderProps) {
-  const [theme, setTheme] = useState<Theme>(initialTheme ?? defaultTheme);
+  // ZAVERRE uses one consistent night-showroom identity across the public site.
+  // Keep the Theme type for compatibility with existing consumers, but never
+  // restore a legacy light preference or expose a light-mode transition.
+  const [theme] = useState<Theme>("dark");
 
   useEffect(() => {
     const root = document.documentElement;
-    const saved = window.localStorage.getItem(THEME_COOKIE);
-    if (saved === "light" || saved === "dark") setTheme(saved);
-    root.dataset.theme = theme;
-    root.classList.toggle("dark", theme === "dark");
-    root.classList.toggle("light", theme === "light");
+    root.dataset.theme = "dark";
+    root.classList.add("dark");
+    root.classList.remove("light");
     root.classList.remove("theme-transitioning");
-    root.style.colorScheme = theme;
-    window.localStorage.setItem(THEME_COOKIE, theme);
-  }, [theme]);
+    root.style.colorScheme = "dark";
+    window.localStorage.setItem(THEME_COOKIE, "dark");
+  }, []);
 
   return (
-    <ThemeContext.Provider value={{ theme, toggleTheme: switchable ? () => setTheme(current => current === "dark" ? "light" : "dark") : undefined, switchable }}>
+    <ThemeContext.Provider value={{ theme, toggleTheme: undefined, switchable: false }}>
       {children}
     </ThemeContext.Provider>
   );

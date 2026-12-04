@@ -18,17 +18,16 @@ import "./DesignCompletion.css";
 import "./VisualPolish.css";
 
 const queryClient = new QueryClient({ defaultOptions: { queries: { staleTime: 30_000 } } });
-const savedTheme = window.localStorage.getItem("zaverre_theme");
-const initialTheme = savedTheme === "light" || savedTheme === "dark" ? savedTheme : "dark";
+const initialTheme = "dark" as const;
 const savedLanguage = window.localStorage.getItem("zaverre_language");
 const initialLanguage = savedLanguage === "en" ? "en" : "ar";
 document.documentElement.dataset.theme = initialTheme;
 document.documentElement.lang = initialLanguage;
 document.documentElement.dir = initialLanguage === "ar" ? "rtl" : "ltr";
 document.documentElement.dataset.language = initialLanguage;
-document.documentElement.classList.toggle("dark", initialTheme === "dark");
-document.documentElement.classList.toggle("light", initialTheme === "light");
-document.documentElement.style.colorScheme = initialTheme;
+document.documentElement.classList.add("dark");
+document.documentElement.classList.remove("light");
+document.documentElement.style.colorScheme = "dark";
 const isAdminRoute = () => window.location.pathname.startsWith("/admin");
 const isUnauthorizedError = (error: unknown) => error instanceof TRPCClientError && error.message === UNAUTHED_ERR_MSG;
 const redirectToLoginIfUnauthorized = (error: unknown) => {
