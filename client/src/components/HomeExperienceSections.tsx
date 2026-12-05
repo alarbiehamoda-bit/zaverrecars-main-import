@@ -4,6 +4,14 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { ArrowUpRight, MapPin, ShieldCheck, Truck } from "lucide-react";
 import { Link } from "wouter";
 
+const deliveryLocationArabic: Record<string, string> = {
+  "Palm Jumeirah": "نخلة جميرا", "Business Bay": "الخليج التجاري", "Dubai International Financial Centre": "مركز دبي المالي العالمي",
+  "Jumeirah Beach Residence": "جميرا بيتش ريزيدنس", "Dubai Airport": "مطار دبي", "Jumeirah": "جميرا", "Al Barsha": "البرشاء",
+  JVC: "قرية جميرا الدائرية", "Al Quoz": "القوز", "Emirates Hills": "تلال الإمارات", "City Walk": "سيتي ووك",
+  "Bluewaters Island": "جزيرة بلوواترز", "Dubai Motor City": "دبي موتور سيتي", "Abu Dhabi": "أبوظبي", Sharjah: "الشارقة",
+  "Ras Al Khaimah": "رأس الخيمة", Ajman: "عجمان", Fujairah: "الفجيرة",
+};
+
 export function DeliveryLocationsSection() {
   const { isArabic } = useLanguage();
   return (
@@ -20,11 +28,11 @@ export function DeliveryLocationsSection() {
             <span>{isArabic ? "تُؤكَّد ترتيبات التوصيل والرسوم حسب الموقع" : "Delivery arrangements and fees are confirmed by location"}</span>
           </div>
         </div>
-        <ul className="delivery-location-grid" aria-label="Available delivery locations">
+        <ul className="delivery-location-grid" aria-label={isArabic ? "مواقع التوصيل المتاحة" : "Available delivery locations"}>
           {deliveryLocations.map((location) => (
             <li key={location}>
               <MapPin size={15} aria-hidden="true" />
-              <span>{location}</span>
+              <span>{isArabic ? deliveryLocationArabic[location] ?? location : location}</span>
             </li>
           ))}
         </ul>
@@ -34,19 +42,19 @@ export function DeliveryLocationsSection() {
 }
 
 export function RentalFaqSection() {
+  const { isArabic } = useLanguage();
   const content = useCmsContent();
   const faqs = content.data?.faqs.length ? content.data.faqs : rentalFaqs;
   return (
     <section className="home-faq-section" id="rental-faq" aria-labelledby="home-faq-title">
       <div className="home-faq-inner">
         <div className="home-faq-intro">
-          <p className="eyebrow">RENTAL QUESTIONS</p>
+          <p className="eyebrow">{isArabic ? "أسئلة الإيجار" : "RENTAL QUESTIONS"}</p>
           <h2 id="home-faq-title">
-            The details.<br />
-            <em>Without the friction.</em>
+            {isArabic ? <>التفاصيل.<br /><em>بكل سهولة.</em></> : <>The details.<br /><em>Without the friction.</em></>}
           </h2>
-          <p>Clear initial answers before you submit a request, with ZAVERRE confirming the terms for the selected vehicle.</p>
-          <div className="home-faq-assurance"><ShieldCheck size={18} /> Clear terms before booking confirmation</div>
+          <p>{isArabic ? "إجابات واضحة قبل إرسال طلبك، مع تأكيد ZAVERRE للشروط الخاصة بالسيارة المختارة." : "Clear initial answers before you submit a request, with ZAVERRE confirming the terms for the selected vehicle."}</p>
+          <div className="home-faq-assurance"><ShieldCheck size={18} /> {isArabic ? "شروط واضحة قبل تأكيد الحجز" : "Clear terms before booking confirmation"}</div>
         </div>
         <div className="home-faq-list">
           {faqs.map((item) => (
@@ -62,6 +70,7 @@ export function RentalFaqSection() {
 }
 
 export function JournalPreviewSection() {
+  const { isArabic } = useLanguage();
   const content = useCmsContent();
   const articles = content.data?.journal.length ? content.data.journal.map((item) => ({
     slug: item.slug,
@@ -76,22 +85,21 @@ export function JournalPreviewSection() {
       <div className="journal-preview-inner">
         <div className="journal-preview-head">
           <div>
-            <p className="eyebrow">THE ZAVERRE JOURNAL</p>
+            <p className="eyebrow">{isArabic ? "مجلة ZAVERRE" : "THE ZAVERRE JOURNAL"}</p>
             <h2 id="journal-preview-title">
-              Plan the drive.<br />
-              <em>Enjoy the story.</em>
+              {isArabic ? <>خطط للرحلة.<br /><em>واستمتع بالتجربة.</em></> : <>Plan the drive.<br /><em>Enjoy the story.</em></>}
             </h2>
           </div>
-          <p>Three practical guides for a clearer supercar journey, from choosing the car to route planning and rental requirements.</p>
+          <p>{isArabic ? "ثلاثة أدلة عملية لرحلة سيارات أوضح، من اختيار السيارة إلى تخطيط الطريق ومتطلبات الإيجار." : "Three practical guides for a clearer supercar journey, from choosing the car to route planning and rental requirements."}</p>
         </div>
         <div className="journal-card-grid">
           {articles.map((article) => (
-            <Link key={article.slug} href={`/journal/${article.slug}`} className="journal-card" aria-label={`Open article: ${article.title}`}>
+            <Link key={article.slug} href={`/journal/${article.slug}`} className="journal-card" aria-label={`${isArabic ? "فتح المقال" : "Open article"}: ${article.title}`}>
               <img src={article.image} alt={article.imageAlt} loading="lazy" width="1600" height="1195" />
               <span className="journal-card-overlay">
                 <span className="journal-card-eyebrow">{article.eyebrow}</span>
                 <strong>{article.title}</strong>
-                <span className="journal-card-open">READ ARTICLE <ArrowUpRight size={15} /></span>
+                <span className="journal-card-open">{isArabic ? "قراءة المقال" : "READ ARTICLE"} <ArrowUpRight size={15} /></span>
               </span>
             </Link>
           ))}

@@ -27,6 +27,7 @@ import { BookingIntentDialog, type BookingIntentSubject } from "@/components/Boo
 import { PublicMobileMenu } from "@/components/PublicMobileMenu";
 import { HeaderToggles } from "@/components/HeaderToggles";
 import { useTheme } from "@/contexts/ThemeContext";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { vehicleAssetUrl } from "@/lib/vehicleAssets";
 import { vehicleSlug } from "@/lib/vehicleDetail";
 import { brandRouteSlug } from "@/lib/fleetRoutes";
@@ -48,14 +49,14 @@ function GoldRule({ label }: { label: string }) {
   );
 }
 
-function FeaturedVehicles({ vehicles, onDetails, onBook }: { vehicles: Vehicle[]; onDetails: (vehicle: Vehicle) => void; onBook: (vehicle: Vehicle) => void }) {
+function FeaturedVehicles({ vehicles, onDetails, onBook, isArabic }: { vehicles: Vehicle[]; onDetails: (vehicle: Vehicle) => void; onBook: (vehicle: Vehicle) => void; isArabic: boolean }) {
   if (vehicles.length !== 3) return null;
   return (
     <section id="featured" className="featured-vehicles-section" aria-labelledby="featured-vehicles-title">
       <div className="featured-vehicles-inner">
         <div className="featured-section-heading">
-          <div><GoldRule label="THE FEATURED THREE" /><h2 id="featured-vehicles-title">Three ways<br /><em>to arrive.</em></h2></div>
-          <p>Three supercar selections, presented with the supplied local catalogue imagery and final customer rates.</p>
+          <div><GoldRule label={isArabic ? "ثلاثة مختارات" : "THE FEATURED THREE"} /><h2 id="featured-vehicles-title">{isArabic ? <>ثلاث طرق<br /><em>للوصول.</em></> : <>Three ways<br /><em>to arrive.</em></>}</h2></div>
+          <p>{isArabic ? "ثلاثة اختيارات من السيارات الفاخرة، مع صور الكتالوج والأسعار النهائية للعملاء." : "Three supercar selections, presented with the supplied local catalogue imagery and final customer rates."}</p>
         </div>
         <div className="featured-vehicle-layout">
           {vehicles.map((vehicle, index) => (
@@ -71,6 +72,7 @@ function FeaturedVehicles({ vehicles, onDetails, onBook }: { vehicles: Vehicle[]
 
 export default function Home() {
   const { theme } = useTheme();
+  const { isArabic } = useLanguage();
   const cms = useCmsContent();
   const { catalog: vehicleCatalog, featuredIds: managedFeaturedIds, brands: managedBrands } = useManagedVehicleCatalog();
   const managedContact = cms.contact;
@@ -118,15 +120,15 @@ export default function Home() {
           <span>ZAVERRE</span>
         </div>
         <nav className="desktop-nav" aria-label="Primary navigation">
-          <button onClick={navigateToFleet}>Fleet</button>
-          <button onClick={() => scrollTo("brands")}>Brands</button>
-          <button onClick={() => scrollTo("about")}>About</button>
-          <button onClick={() => scrollTo("contact")}>Contact</button>
+          <button onClick={navigateToFleet}>{isArabic ? "الأسطول" : "Fleet"}</button>
+          <button onClick={() => scrollTo("brands")}>{isArabic ? "العلامات" : "Brands"}</button>
+          <button onClick={() => scrollTo("about")}>{isArabic ? "عن ZAVERRE" : "About"}</button>
+          <button onClick={() => scrollTo("contact")}>{isArabic ? "تواصل" : "Contact"}</button>
         </nav>
         <div className="header-actions">
           <HeaderToggles />
           <PublicMobileMenu onBook={openGeneralEnquiry} />
-          <button className="header-book" onClick={openGeneralEnquiry}>احجز الآن <ArrowDownRight size={16} /></button>
+          <button className="header-book" onClick={openGeneralEnquiry}>{isArabic ? "احجز الآن" : "BOOK NOW"} <ArrowDownRight size={16} /></button>
         </div>
       </header>
 
@@ -139,33 +141,33 @@ export default function Home() {
             <h1>{hero.titleFirst}<br /><em>{hero.titleEmphasis}</em><br />{hero.titleLast}</h1>
             <p>{hero.description}</p>
             <div className="hero-cta">
-              <button className="button button-gold" onClick={() => scrollTo("fleet")}>EXPLORE THE FLEET <ArrowDownRight size={17} /></button>
-              <a className="button button-quiet hero-contact hero-contact--whatsapp" href={whatsappHref(managedContact, "Hello ZAVERRE,\nI would like to enquire about the fleet.\nPlease provide availability, rental terms and booking details.")} target="_blank" rel="noreferrer">WHATSAPP US <ArrowUpRight size={17} /></a>
-              <a className="button button-quiet hero-contact hero-contact--call" href={`tel:+${managedContact.whatsappInternational}`} aria-label="Call ZAVERRE directly">CALL US <Phone size={16} /></a>
+              <button className="button button-gold" onClick={() => scrollTo("fleet")}>{isArabic ? "استكشف الأسطول" : "EXPLORE THE FLEET"} <ArrowDownRight size={17} /></button>
+              <a className="button button-quiet hero-contact hero-contact--whatsapp" href={whatsappHref(managedContact, "Hello ZAVERRE,\nI would like to enquire about the fleet.\nPlease provide availability, rental terms and booking details.")} target="_blank" rel="noreferrer">{isArabic ? "واتساب" : "WHATSAPP US"} <ArrowUpRight size={17} /></a>
+              <a className="button button-quiet hero-contact hero-contact--call" href={`tel:+${managedContact.whatsappInternational}`} aria-label={isArabic ? "الاتصال بـ ZAVERRE مباشرة" : "Call ZAVERRE directly"}>{isArabic ? "اتصل بنا" : "CALL US"} <Phone size={16} /></a>
             </div>
           </div>
           <aside className="hero-annotation" aria-label="ZAVERRE collection note">
             <span className="hero-annotation__index">01 / 03</span>
             <span className="hero-annotation__rule" aria-hidden="true" />
-            <div><small>PRIVATE GARAGE</small><strong>DUBAI / UAE</strong></div>
-            <div><small>YOUR ARRIVAL, CONSIDERED</small><strong>BY RESERVATION</strong></div>
+            <div><small>{isArabic ? "مرآب خاص" : "PRIVATE GARAGE"}</small><strong>DUBAI / UAE</strong></div>
+            <div><small>{isArabic ? "وصولك، بتنسيق خاص" : "YOUR ARRIVAL, CONSIDERED"}</small><strong>{isArabic ? "بالحجز المسبق" : "BY RESERVATION"}</strong></div>
           </aside>
         </div>
       </section>
 
       <HomeVideoFeature content={cms.homeVideo} />
-      <FeaturedVehicles vehicles={featuredVehicles} onDetails={(selected) => navigate(`/fleet/${vehicleSlug(selected)}`)} onBook={openBooking} />
+      <FeaturedVehicles vehicles={featuredVehicles} onDetails={(selected) => navigate(`/fleet/${vehicleSlug(selected)}`)} onBook={openBooking} isArabic={isArabic} />
 
       <section id="fleet" className="fleet-section">
         <div className="section-heading">
-          <div><GoldRule label="THE COLLECTION" /><h2>The ZAVERRE<br /><em>fleet.</em></h2></div>
-          <p>A curated collection of exceptional vehicles, presented with individual catalogue photography and final customer rates.</p>
+          <div><GoldRule label={isArabic ? "المجموعة" : "THE COLLECTION"} /><h2>{isArabic ? <>أسطول<br /><em>ZAVERRE.</em></> : <>The ZAVERRE<br /><em>fleet.</em></>}</h2></div>
+          <p>{isArabic ? "مجموعة منتقاة من السيارات الاستثنائية، مع صور الكتالوج والأسعار النهائية للعملاء." : "A curated collection of exceptional vehicles, presented with individual catalogue photography and final customer rates."}</p>
         </div>
 
         <div id="brands" className="brand-catalogue fleet-showroom">
             <div className="model-browser">
-              <div><p className="eyebrow">DUBAI SHOWROOM</p><p>Choose a marque to explore its collection, or view every vehicle currently available from ZAVERRE.</p></div>
-              <button className="button button-outline fleet-all-link" onClick={() => navigate("/cars")}>VIEW ALL CARS <ArrowDownRight size={17} /></button>
+              <div><p className="eyebrow">{isArabic ? "صالة دبي" : "DUBAI SHOWROOM"}</p><p>{isArabic ? "اختر علامة لاستكشاف مجموعتها، أو اعرض جميع السيارات المتاحة حالياً من ZAVERRE." : "Choose a marque to explore its collection, or view every vehicle currently available from ZAVERRE."}</p></div>
+              <button className="button button-outline fleet-all-link" onClick={() => navigate("/cars")}>{isArabic ? "عرض كل السيارات" : "VIEW ALL CARS"} <ArrowDownRight size={17} /></button>
             </div>
             <BrandFilterRail activeBrand="" brands={managedBrands} vehicles={vehicleCatalog} prioritizeVisibleLogos onSelect={(brandName) => navigate(brandName === "All" ? "/cars" : `/cars/${brandRouteSlug(brandName)}`)} />
         </div>
@@ -174,12 +176,12 @@ export default function Home() {
       <section id="about" className="editorial-section" style={{ backgroundImage: "radial-gradient(circle at 86% 26%, rgba(199, 167, 120, .16), transparent 36%), linear-gradient(90deg, #12100e, #181511)" }}>
         <div className="editorial-tile left-tile"><span>THE</span><strong>01</strong><span>STANDARD</span></div>
         <div className="editorial-copy">
-          <GoldRule label="THE ZAVERRE APPROACH" />
-          <h2>Less noise.<br /><em>More arrival.</em></h2>
-          <p>ZAVERRE brings together a considered selection of luxury and exotic vehicles with direct, attentive assistance in Dubai. Choose the car. We’ll take care of the occasion.</p>
+          <GoldRule label={isArabic ? "نهج ZAVERRE" : "THE ZAVERRE APPROACH"} />
+          <h2>{isArabic ? <>ضوضاء أقل.<br /><em>وصول أفضل.</em></> : <>Less noise.<br /><em>More arrival.</em></>}</h2>
+          <p>{isArabic ? "تجمع ZAVERRE مجموعة مدروسة من السيارات الفاخرة والاستثنائية مع مساعدة مباشرة وعناية شخصية في دبي. اختر السيارة، وسنتولى تفاصيل المناسبة." : "ZAVERRE brings together a considered selection of luxury and exotic vehicles with direct, attentive assistance in Dubai. Choose the car. We’ll take care of the occasion."}</p>
           <div className="principle-grid">
-            <div><ShieldCheck size={20} /><strong>Considered collection</strong><span>Every car is individually presented from the supplied catalogue.</span></div>
-            <div><Sparkles size={20} /><strong>Direct assistance</strong><span>Use WhatsApp or call ZAVERRE for tailored availability.</span></div>
+            <div><ShieldCheck size={20} /><strong>{isArabic ? "مجموعة منتقاة" : "Considered collection"}</strong><span>{isArabic ? "كل سيارة معروضة بصورة مستقلة من الكتالوج المعتمد." : "Every car is individually presented from the supplied catalogue."}</span></div>
+            <div><Sparkles size={20} /><strong>{isArabic ? "مساعدة مباشرة" : "Direct assistance"}</strong><span>{isArabic ? "استخدم واتساب أو اتصل بـ ZAVERRE لمعرفة التوافر المناسب." : "Use WhatsApp or call ZAVERRE for tailored availability."}</span></div>
           </div>
         </div>
       </section>
@@ -189,16 +191,16 @@ export default function Home() {
       <JournalPreviewSection />
 
       <section id="contact" className="contact-section">
-        <div><GoldRule label="CONTACT ZAVERRE" /><h2>Let’s make<br /><em>the arrival count.</em></h2></div>
+        <div><GoldRule label={isArabic ? "تواصل مع ZAVERRE" : "CONTACT ZAVERRE"} /><h2>{isArabic ? <>لنجعل<br /><em>الوصول استثنائياً.</em></> : <>Let’s make<br /><em>the arrival count.</em></>}</h2></div>
         <div className="contact-links">
           <a href={whatsappHref(managedContact, "Hello ZAVERRE, I would like to reserve a vehicle. Please share availability, the final daily rate, and booking requirements.")} target="_blank" rel="noreferrer"><span>WHATSAPP</span><strong>{managedContact.whatsappDisplay}</strong><MessageCircle size={20} /></a>
-          <a href={`mailto:${managedContact.email}`}><span>EMAIL</span><strong>{managedContact.email}</strong><Mail size={20} /></a>
+          <a href={`mailto:${managedContact.email}`}><span>{isArabic ? "البريد الإلكتروني" : "EMAIL"}</span><strong>{managedContact.email}</strong><Mail size={20} /></a>
           <a href={managedContact.instagram} target="_blank" rel="noreferrer"><span>INSTAGRAM</span><strong>@zaverrecar</strong><Instagram size={20} /></a>
           <a href={managedContact.facebook} target="_blank" rel="noreferrer"><span>FACEBOOK</span><strong>ZAVERRE</strong><Facebook size={20} /></a>
         </div>
       </section>
 
-      <footer className="site-footer"><div className="footer-brand"><ZaverreMark className="footer-brand__mark zaverre-mark--footer" /><span>ZAVERRE</span></div><p>Luxury car rental, curated with restraint.</p><span>© {new Date().getFullYear()} ZAVERRE</span></footer>
+      <footer className="site-footer"><div className="footer-brand"><ZaverreMark className="footer-brand__mark zaverre-mark--footer" /><span>ZAVERRE</span></div><p>{isArabic ? "تأجير سيارات فاخرة، بتنسيق يليق بتجربتك." : "Luxury car rental, curated with restraint."}</p><span>© {new Date().getFullYear()} ZAVERRE</span></footer>
 
       <FirstBookingCoupon />
       <BookingIntentDialog open={Boolean(bookingTarget)} onOpenChange={(open) => { if (!open) setBookingTarget(null); }} subject={bookingTarget} whatsappNumber={managedContact.whatsappInternational} />

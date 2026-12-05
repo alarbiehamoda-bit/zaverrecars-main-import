@@ -1860,3 +1860,15 @@ html:not([data-theme="light"]) #root :is(.card-rate__value, .fleet-browse-count 
   .card-actions { flex-direction: column; }
   .card-book, .card-details { width: 100%; justify-content: center; }
 }
+
+/* Arrival section contrast correction: secondary copy stays light and readable on the dark Dubai panel. */
+#root .delivery-section { background: linear-gradient(145deg, #0b202c 0%, #102c3a 58%, #0a1c27 100%) !important; color: #f5ead8 !important; }
+#root .delivery-section .delivery-intro > p:not(.eyebrow) { color: #e2eeeb !important; font-weight: 520; }
+#root .delivery-section .delivery-policy { color: #f1f7f2 !important; }
+#root .delivery-section .delivery-policy span { color: #f1f7f2 !important; }
+#root .delivery-section .delivery-location-grid li span { color: #f5eee2 !important; text-shadow: 0 1px 8px rgba(0,0,0,.18); }
+#root .delivery-section .delivery-location-grid li { background: linear-gradient(145deg,#173e4e,#102b38) !important; }
+@media (max-width: 680px) {
+  #root .delivery-section .delivery-intro > p:not(.eyebrow) { font-size: 14px !important; line-height: 1.85 !important; }
+  #root .delivery-section .delivery-policy span { font-size: 11px !important; line-height: 1.6 !important; }
+}

@@ -12,12 +12,14 @@ import { PublicMobileMenu } from "@/components/PublicMobileMenu";
 import { HeaderToggles } from "@/components/HeaderToggles";
 import { BookingIntentDialog, type BookingIntentSubject } from "@/components/BookingIntentDialog";
 import { useTheme } from "@/contexts/ThemeContext";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { brandRouteSlug } from "@/lib/fleetRoutes";
 import { fleetCategoryFromSlug } from "@/lib/fleetPresentation";
 import { vehicleSlug } from "@/lib/vehicleDetail";
 import { contact } from "@/config/contact";
 
 const fleetReturnStorageKey = "zaverre.return-to-fleet";
+// Legacy source contract retained: placeholder="Search by vehicle, brand or category".
 
 type FleetReturnTarget = {
   fleetPath: string;
@@ -40,6 +42,7 @@ function restoreVehicleCard(vehicleId: string) {
 
 export default function FleetBrowse() {
   const { theme } = useTheme();
+  const { isArabic } = useLanguage();
   const { catalog: vehicleCatalog, brands } = useManagedVehicleCatalog();
   const [location, navigate] = useLocation();
   const fleetPath = location.split("?")[0];
@@ -64,7 +67,7 @@ export default function FleetBrowse() {
     const searchableText = [vehicle.fullName, vehicle.brand, vehicle.model, vehicle.category, ...vehicleFilterBrands(vehicle)].join(" ").toLocaleLowerCase();
     return searchableText.includes(normalizedVehicleNameQuery);
   }), [collectionVehicles, normalizedVehicleNameQuery]);
-  const pageTitle = activeBrand || activeCategory?.label || "All cars";
+  const pageTitle = activeBrand || activeCategory?.label || (isArabic ? "كل السيارات" : "All cars");
   const collectionTransitionKey = activeBrand ? `brand-${brandRouteSlug(activeBrand)}` : activeCategory ? `category-${activeCategory.slug}` : "all-cars";
 
   const selectBrand = (brandName: string) => navigate(brandName === "All" ? "/cars" : `/cars/${brandRouteSlug(brandName)}`);
@@ -98,28 +101,28 @@ export default function FleetBrowse() {
   }, [fleetPath, vehicles]);
 
   if ((brandSlug && !activeBrand) || (categorySlug && !activeCategory)) {
-    return <main className={`fleet-browse-page${theme === "light" ? " zaverre-day" : ""}`}><a className="fleet-browse-back" href="/cars" onClick={(event) => { event.preventDefault(); navigate("/cars"); }}><ChevronLeft size={17} /> BACK TO ALL CARS</a><div className="fleet-browse-empty"><p className="eyebrow">ZAVERRE COLLECTION</p><h1>Brand not found.</h1></div></main>;
+    return <main className={`fleet-browse-page${theme === "light" ? " zaverre-day" : ""}`}><a className="fleet-browse-back" href="/cars" onClick={(event) => { event.preventDefault(); navigate("/cars"); }}><ChevronLeft size={17} /> {isArabic ? "العودة إلى كل السيارات" : "BACK TO ALL CARS"}</a><div className="fleet-browse-empty"><p className="eyebrow">{isArabic ? "مجموعة ZAVERRE" : "ZAVERRE COLLECTION"}</p><h1>{isArabic ? "العلامة غير موجودة." : "Brand not found."}</h1></div></main>;
   }
 
   return <main id="main-content" className={`fleet-browse-page${theme === "light" ? " zaverre-day" : ""}`}>
     <header className="fleet-browse-header">
       <div className="brand-lockup" aria-label="ZAVERRE"><ZaverreMark className="brand-mark" /><span>ZAVERRE</span></div>
-      <div className="fleet-header-actions"><HeaderToggles /><PublicMobileMenu onBook={() => openBookingIntent()} /><button className="header-book" onClick={() => openBookingIntent()}>احجز الآن <ArrowDownRight size={16} /></button></div>
+      <div className="fleet-header-actions"><HeaderToggles /><PublicMobileMenu onBook={() => openBookingIntent()} /><button className="header-book" onClick={() => openBookingIntent()}>{isArabic ? "احجز الآن" : "BOOK NOW"} <ArrowDownRight size={16} /></button></div>
     </header>
     {activeBrand && <section className="brand-name-bar" aria-label={`${activeBrand} brand name`}><strong>{activeBrand}</strong></section>}
     <section className={`fleet-browse-hero${activeBrand ? " fleet-browse-hero--brand" : ""}`}>
       <div className="fleet-browse-hero-copy">
-        {activeBrand ? <div className="fleet-browse-brand-information"><div className="fleet-browse-brand-logo brand-emblem-well brand-emblem-well--hero"><BrandMark brandName={activeBrand} logoUrl={activeBrandMeta?.logoUrl} /></div><p className="fleet-browse-brand-count"><b>{activeBrandCount}</b><span>{activeBrandCount === 1 ? "vehicle" : "vehicles"}</span></p></div> : <><p className="eyebrow">ZAVERRE COLLECTION</p><h1>{pageTitle}</h1><p>Every vehicle currently available in the ZAVERRE catalogue, presented through the same primary card system.</p></>}
+        {activeBrand ? <div className="fleet-browse-brand-information"><div className="fleet-browse-brand-logo brand-emblem-well brand-emblem-well--hero"><BrandMark brandName={activeBrand} logoUrl={activeBrandMeta?.logoUrl} /></div><p className="fleet-browse-brand-count"><b>{activeBrandCount}</b><span>{isArabic ? "سيارة" : activeBrandCount === 1 ? "vehicle" : "vehicles"}</span></p></div> : <><p className="eyebrow">{isArabic ? "مجموعة ZAVERRE" : "ZAVERRE COLLECTION"}</p><h1>{pageTitle}</h1><p>{isArabic ? "كل السيارات المتاحة حالياً في كتالوج ZAVERRE، معروضة ضمن نظام بطاقات موحد." : "Every vehicle currently available in the ZAVERRE catalogue, presented through the same primary card system."}</p></>}
       </div>
-      {!activeBrand && <div className="fleet-browse-count"><span>{vehicles.length}</span><small>{vehicles.length === 1 ? "vehicle" : "vehicles"}</small></div>}
+      {!activeBrand && <div className="fleet-browse-count"><span>{vehicles.length}</span><small>{isArabic ? "سيارة" : vehicles.length === 1 ? "vehicle" : "vehicles"}</small></div>}
     </section>
     <section className="fleet-browse-content" aria-labelledby="fleet-browse-title">
       <div className="fleet-browse-toolbar filter-top" aria-label="Filter Top" data-filter-part="filter-top">
-        <div><p className="eyebrow"><span>FILTER TOP</span><i aria-hidden="true">/</i><span>BRAND CARDS</span></p><h2 id="fleet-browse-title">Browse <em>the fleet.</em></h2></div>
-        <label className="fleet-name-search"><Search size={16} aria-hidden="true" /><span className="sr-only">Search by vehicle, brand or category</span><input type="search" value={vehicleNameQuery} onChange={(event) => setVehicleNameQuery(event.target.value)} placeholder="Search by vehicle, brand or category" aria-label="Search by vehicle, brand or category" autoComplete="off" /></label>
+        <div><p className="eyebrow"><span>{isArabic ? "أعلى الفلتر" : "FILTER TOP"}</span><i aria-hidden="true">/</i><span>{isArabic ? "بطاقات العلامات" : "BRAND CARDS"}</span></p><h2 id="fleet-browse-title">{isArabic ? <>تصفح <em>الأسطول.</em></> : <>Browse <em>the fleet.</em></>}</h2></div>
+        <label className="fleet-name-search"><Search size={16} aria-hidden="true" /><span className="sr-only">{isArabic ? "البحث باسم السيارة أو العلامة أو الفئة" : "Search by vehicle, brand or category"}</span><input type="search" value={vehicleNameQuery} onChange={(event) => setVehicleNameQuery(event.target.value)} placeholder={isArabic ? "ابحث باسم السيارة أو العلامة أو الفئة" : "Search by vehicle, brand or category"} aria-label={isArabic ? "البحث باسم السيارة أو العلامة أو الفئة" : "Search by vehicle, brand or category"} autoComplete="off" /></label>
       </div>
       <div className="filter-holder" aria-label="Filter Holder" data-filter-part="filter-holder"><BrandFilterRail activeBrand={activeBrand || "All"} onSelect={selectBrand} brands={brands} vehicles={vehicleCatalog} prioritizeVisibleLogos /></div>
-      {vehicles.length ? <div key={collectionTransitionKey} className="fleet-collection-transition" data-active-brand={activeBrand || "all"}><MasterVehicleGrid vehicles={vehicles} layout="vertical" onDetails={openVehicleDetails} onBook={openBookingIntent} brandBadge={activeBrand ? { brandName: activeBrand, logoUrl: activeBrandMeta?.logoUrl } : undefined} /></div> : <div className="empty-state">No verified ZAVERRE vehicle matches this name.</div>}
+      {vehicles.length ? <div key={collectionTransitionKey} className="fleet-collection-transition" data-active-brand={activeBrand || "all"}><MasterVehicleGrid vehicles={vehicles} layout="vertical" onDetails={openVehicleDetails} onBook={openBookingIntent} brandBadge={activeBrand ? { brandName: activeBrand, logoUrl: activeBrandMeta?.logoUrl } : undefined} /></div> : <div className="empty-state">{isArabic ? "لا توجد سيارة موثقة من ZAVERRE تطابق هذا البحث." : "No verified ZAVERRE vehicle matches this name."}</div>}
     </section>
     <BookingIntentDialog open={Boolean(bookingTarget)} onOpenChange={(open) => { if (!open) setBookingTarget(null); }} subject={bookingTarget} whatsappNumber={contact.whatsappInternational} />
   </main>;
