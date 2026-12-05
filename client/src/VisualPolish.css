@@ -1709,3 +1709,100 @@ html:not([data-theme="light"]) #root :is(.button-outline, .fleet-all-link) {
 html:not([data-theme="light"]) #root :is(.card-rate__value, .fleet-browse-count span, .detail-price-value strong) {
   color: #e1bd7f !important;
 }
+
+
+/* Header focal point: ZAVERRE name + mark, echoing the orange hero car. */
+#root :is(.site-header, .fleet-browse-header, .detail-header) {
+  isolation: isolate;
+  overflow: hidden;
+}
+#root :is(.site-header, .fleet-browse-header, .detail-header)::before {
+  background: radial-gradient(ellipse at 88% 50%, rgba(190, 91, 43, .22), transparent 34%), linear-gradient(90deg, transparent 0%, rgba(212, 163, 98, .05) 48%, rgba(238, 132, 61, .12) 100%);
+  content: "";
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+}
+#root :is(.site-header, .fleet-browse-header, .detail-header)::after {
+  background: linear-gradient(90deg, transparent 0%, rgba(154,209,207,.22) 34%, rgba(228,164,91,.88) 72%, rgba(237,112,49,.5) 100%);
+  bottom: 0;
+  content: "";
+  height: 2px;
+  left: 0;
+  opacity: .9;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+}
+#root :is(.site-header, .fleet-browse-header, .detail-header) .brand-lockup {
+  background: linear-gradient(135deg, rgba(255,255,255,.075), rgba(215,137,67,.13) 68%, rgba(237,111,45,.18));
+  border: 1px solid rgba(231,183,116,.48);
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,246,223,.12), 0 0 0 3px rgba(197,101,45,.05);
+  gap: 13px;
+  min-height: 54px;
+  padding: 5px 17px 5px 8px;
+  position: relative;
+  transition: border-color 180ms var(--zv-ease), box-shadow 180ms var(--zv-ease), transform 180ms var(--zv-ease);
+}
+#root :is(.site-header, .fleet-browse-header, .detail-header) .brand-lockup:hover,
+#root :is(.site-header, .fleet-browse-header, .detail-header) .brand-lockup:focus-within {
+  border-color: rgba(242,193,122,.78);
+  box-shadow: 0 10px 28px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,246,223,.18), 0 0 20px rgba(220,105,42,.16);
+  transform: translateY(-1px);
+}
+#root :is(.site-header, .fleet-browse-header, .detail-header) .brand-lockup .zaverre-mark.brand-mark {
+  filter: drop-shadow(0 0 5px rgba(242,178,93,.58)) drop-shadow(0 3px 5px rgba(0,0,0,.45));
+  flex-basis: 52px;
+  height: 52px !important;
+  width: 52px !important;
+}
+#root :is(.site-header, .fleet-browse-header, .detail-header) .brand-lockup > span {
+  color: #fff6e7 !important;
+  font-size: clamp(25px, 2.15vw, 34px);
+  font-weight: 600;
+  letter-spacing: .23em;
+  line-height: 1;
+  text-shadow: 0 2px 18px rgba(236,156,75,.28);
+}
+#root :is(.site-header, .fleet-browse-header, .detail-header) .brand-lockup::after {
+  background: linear-gradient(90deg, #d7b174, #e66e32);
+  bottom: 7px;
+  content: "";
+  height: 2px;
+  left: 72px;
+  opacity: .85;
+  position: absolute;
+  width: 30px;
+}
+#root :is(.site-header, .fleet-browse-header, .detail-header) .header-book {
+  background: linear-gradient(135deg, rgba(221,179,111,.98), rgba(181,91,50,.98)) !important;
+  border-color: rgba(255,224,173,.72) !important;
+  box-shadow: 0 6px 18px rgba(185,87,43,.2);
+  color: #17100c !important;
+  font-weight: 900;
+}
+#root :is(.site-header, .fleet-browse-header, .detail-header) .language-toggle {
+  background: rgba(9,29,38,.78);
+  border-color: rgba(154,209,207,.36);
+  color: #d7e9df;
+}
+
+@media (max-width: 760px) {
+  #root :is(.site-header, .fleet-browse-header, .detail-header) .brand-lockup {
+    gap: 8px;
+    min-height: 46px;
+    padding: 3px 11px 3px 5px;
+  }
+  #root :is(.site-header, .fleet-browse-header, .detail-header) .brand-lockup .zaverre-mark.brand-mark {
+    flex-basis: 40px;
+    height: 40px !important;
+    width: 40px !important;
+  }
+  #root :is(.site-header, .fleet-browse-header, .detail-header) .brand-lockup > span {
+    font-size: 21px;
+    letter-spacing: .15em;
+  }
+  #root :is(.site-header, .fleet-browse-header, .detail-header) .brand-lockup::after { bottom: 4px; left: 52px; width: 22px; }
+}
