@@ -1,22 +1,23 @@
 import { deliveryLocations, journalArticles, rentalFaqs } from "@/config/homeContent";
 import { useCmsContent } from "@/hooks/useCmsContent";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { ArrowUpRight, MapPin, ShieldCheck, Truck } from "lucide-react";
 import { Link } from "wouter";
 
 export function DeliveryLocationsSection() {
+  const { isArabic } = useLanguage();
   return (
     <section className="delivery-section" id="delivery" aria-labelledby="delivery-title">
       <div className="delivery-inner">
         <div className="delivery-intro">
-          <p className="eyebrow">DELIVERY LOCATIONS</p>
+          <p className="eyebrow">{isArabic ? "مواقع التوصيل" : "DELIVERY LOCATIONS"}</p>
           <h2 id="delivery-title">
-            Considered arrival.<br />
-            <em>Wherever the journey starts.</em>
+            {isArabic ? <>وصول محسوب.<br /><em>من أي مكان تبدأ رحلتك.</em></> : <>Considered arrival.<br /><em>Wherever the journey starts.</em></>}
           </h2>
-          <p>ZAVERRE reviews the collection or delivery location and timing with your enquiry, then confirms the arrangement and applicable cost before booking.</p>
+          <p>{isArabic ? "نراجع السيارة وموقع وموعد التوصيل مع طلبك، ثم نؤكد الترتيبات والتكلفة قبل إتمام الحجز." : "ZAVERRE reviews the collection or delivery location and timing with your enquiry, then confirms the arrangement and applicable cost before booking."}</p>
           <div className="delivery-policy">
             <Truck size={19} />
-            <span>Delivery arrangements and fees are confirmed by location</span>
+            <span>{isArabic ? "تُؤكَّد ترتيبات التوصيل والرسوم حسب الموقع" : "Delivery arrangements and fees are confirmed by location"}</span>
           </div>
         </div>
         <ul className="delivery-location-grid" aria-label="Available delivery locations">

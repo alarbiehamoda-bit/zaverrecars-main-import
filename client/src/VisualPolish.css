@@ -1806,3 +1806,57 @@ html:not([data-theme="light"]) #root :is(.card-rate__value, .fleet-browse-count 
   }
   #root :is(.site-header, .fleet-browse-header, .detail-header) .brand-lockup::after { bottom: 4px; left: 52px; width: 22px; }
 }
+
+/* Final readability and showroom consistency pass */
+:root {
+  --zv-night: #0b202c;
+  --zv-panel-blue: #122f3d;
+  --zv-panel-soft-blue: #173b4a;
+  --zv-ivory-clear: #f5ead8;
+  --zv-muted-clear: #c6d8d5;
+  --zv-copper: #d98958;
+  --zv-gold-clear: #efc56d;
+}
+.delivery-intro h2, .home-faq-intro h2, .detail-section-heading h2 { color: var(--zv-ivory-clear) !important; text-shadow: 0 1px 18px rgba(0,0,0,.28); }
+.delivery-intro h2 em, .home-faq-intro h2 em { color: #efae78 !important; }
+.delivery-intro > p:not(.eyebrow), .home-faq-intro > p:not(.eyebrow), .detail-description { color: var(--zv-muted-clear) !important; }
+.delivery-policy, .home-faq-assurance { background: linear-gradient(135deg, #173b4a, #102b38) !important; border: 1px solid rgba(217,137,88,.52) !important; color: #e6f0eb !important; box-shadow: 0 12px 28px rgba(0,0,0,.18); }
+.delivery-policy svg, .home-faq-assurance svg { color: var(--zv-copper) !important; }
+.delivery-location-grid { gap: 12px !important; }
+.delivery-location-grid li { min-height: 76px; display: flex; align-items: center; gap: 12px; padding: 16px 17px !important; background: linear-gradient(145deg,#173b4a,#102936) !important; border: 1px solid rgba(159,199,199,.24) !important; border-radius: 18px !important; color: var(--zv-ivory-clear) !important; box-shadow: 0 12px 25px rgba(0,0,0,.16); }
+.delivery-location-grid li svg { flex: 0 0 auto; color: var(--zv-copper) !important; }
+.delivery-location-grid li span { color: #eff5ed !important; font-weight: 650; }
+.vehicle-card, .master-vehicle-card, .detail-related-master-card { border: 1px solid rgba(157,198,198,.26) !important; border-radius: 22px !important; overflow: hidden; background: linear-gradient(150deg,#122f3d,#0c2531) !important; box-shadow: 0 18px 36px rgba(0,0,0,.24) !important; }
+.vehicle-image-wrap { aspect-ratio: 1.56 / 1; }
+.vehicle-card-body { background: linear-gradient(180deg,rgba(18,47,61,.98),rgba(10,31,41,.98)) !important; }
+.vehicle-brand-ribbon { min-height: 58px; margin: 0 0 13px !important; padding: 8px 10px !important; border: 1px solid rgba(217,137,88,.28) !important; border-radius: 15px !important; background: linear-gradient(135deg,#183e4d,#102b38) !important; }
+.vehicle-brand-ribbon__identity strong, .vehicle-card-title { color: #f8efe1 !important; }
+.vehicle-brand-ribbon__identity i, .card-rate__meta small, .card-rate__eyebrow, .card-rate__value i, .card-spec-item small { color: #bcd1ce !important; }
+.card-spec-item b, .card-rate__value b { color: var(--zv-gold-clear) !important; }
+.card-actions { gap: 9px !important; align-items: stretch; }
+.card-book, .card-details { min-height: 42px; border-radius: 12px !important; }
+.card-book { background: linear-gradient(135deg,#d98958,#b86040) !important; color: #fff8ef !important; }
+.card-details { color: #e8d1ad !important; border-color: rgba(232,209,173,.45) !important; }
+.brand-filter-stack { gap: 12px !important; }
+.brand-filter-all-button, .brand-filter-rail > a { border-radius: 16px !important; border: 1px solid rgba(157,198,198,.28) !important; background: linear-gradient(145deg,#173b4a,#102b38) !important; color: var(--zv-ivory-clear) !important; box-shadow: 0 10px 22px rgba(0,0,0,.15); }
+.brand-filter-all-button.active, .brand-filter-rail > a.active { border-color: var(--zv-copper) !important; background: linear-gradient(145deg,#254e5d,#173746) !important; box-shadow: 0 0 0 2px rgba(217,137,88,.18),0 12px 25px rgba(0,0,0,.22); }
+.brand-filter-rail { gap: 10px !important; padding: 5px 2px 12px !important; }
+.brand-filter-rail > a { min-width: 108px; min-height: 132px; padding: 12px 9px !important; }
+.brand-filter-card-icon { background: rgba(7,25,35,.55) !important; border-color: rgba(217,137,88,.22) !important; }
+.brand-filter-rail > a small { color: #f4eadb !important; font-weight: 700; }
+.brand-filter-model-count { color: #aecac7 !important; }
+.detail-section { background: linear-gradient(145deg,rgba(18,47,61,.94),rgba(9,29,39,.94)) !important; border-color: rgba(157,198,198,.22) !important; }
+.detail-spec-grid > div, .detail-rental-grid > div, .detail-feature-grid > span { background: rgba(23,59,74,.72) !important; border-color: rgba(157,198,198,.22) !important; color: var(--zv-ivory-clear) !important; }
+.detail-spec-grid dt, .detail-rental-grid dt { color: #b8cfcb !important; }
+.detail-spec-grid dd, .detail-rental-grid dd { color: #f4eadb !important; }
+.detail-price-panel { background: linear-gradient(145deg,#173b4a,#102b38) !important; border-color: rgba(217,137,88,.42) !important; }
+.detail-price-panel p, .detail-price-duration span { color: #bdd2cf !important; }
+.detail-price-panel strong, .detail-rental-price b { color: var(--zv-gold-clear) !important; }
+@media (max-width: 640px) {
+  .delivery-location-grid { grid-template-columns: 1fr 1fr !important; }
+  .delivery-location-grid li { min-height: 68px; padding: 12px !important; font-size: .86rem; }
+  .brand-filter-rail > a { min-width: 96px; min-height: 122px; }
+  .vehicle-card-body { padding: 14px !important; }
+  .card-actions { flex-direction: column; }
+  .card-book, .card-details { width: 100%; justify-content: center; }
+}

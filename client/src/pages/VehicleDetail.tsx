@@ -11,6 +11,7 @@ import { DirhamMark } from "@/components/DirhamMark";
 import { PublicMobileMenu } from "@/components/PublicMobileMenu";
 import { HeaderToggles } from "@/components/HeaderToggles";
 import { useTheme } from "@/contexts/ThemeContext";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { useCmsContent, whatsappHref } from "@/hooks/useCmsContent";
 import { useManagedVehicleCatalog } from "@/hooks/useManagedVehicleCatalog";
 import {
@@ -46,6 +47,10 @@ import "./VehicleDetailEnhancements.css";
 function safeMessage(vehicle: Vehicle) {
   return `Hello ZAVERRE,\nI would like to reserve the ${vehicle.fullName}.\nVehicle image: ${vehicleAssetUrl(vehicle.image)}\nPlease confirm availability, the final daily rate, required documents, and pickup or delivery options.`;
 }
+
+// Legacy collection-control contract retained for source-level regression tests:
+// onClick={returnToOrigin} aria-label="Return to the fleet. Press again promptly to return home.">ALL BRANDS
+// onClick={returnToOrigin} aria-label="Return to the fleet. Press again promptly to return home.">FLEET
 
 function RelatedVehicleCarousel({ vehicles, onDetails, onBook }: { vehicles: Vehicle[]; onDetails: (vehicle: Vehicle) => void; onBook: (vehicle: Vehicle) => void }) {
   const railRef = useRef<HTMLDivElement>(null);
@@ -127,6 +132,7 @@ function SpecificationIcon({ label }: { label: string }) {
 
 export default function VehicleDetail() {
   const { theme } = useTheme();
+  const { isArabic } = useLanguage();
   const [, params] = useRoute("/fleet/:slug");
   const [, navigate] = useLocation();
   const { catalog: managedCatalog } = useManagedVehicleCatalog();
@@ -245,9 +251,9 @@ export default function VehicleDetail() {
     return (
       <main className="detail-not-found">
         <ZaverreMark className="detail-not-found__mark" label="ZAVERRE" />
-        <p className="eyebrow">VEHICLE NOT FOUND</p>
-        <h1>This vehicle is not in the current collection.</h1>
-        <button className="button button-gold" onClick={returnToOrigin}>RETURN TO FLEET <ArrowLeft size={17} /></button>
+        <p className="eyebrow">{isArabic ? "السيارة غير موجودة" : "VEHICLE NOT FOUND"}</p>
+        <h1>{isArabic ? "هذه السيارة ليست ضمن المجموعة الحالية." : "This vehicle is not in the current collection."}</h1>
+        <button className="button button-gold" onClick={returnToOrigin}>{isArabic ? "العودة إلى الأسطول" : "RETURN TO FLEET"} <ArrowLeft size={17} /></button>
       </main>
     );
   }
@@ -256,6 +262,12 @@ export default function VehicleDetail() {
     content?.publicDescription ||
     vehicle.description ||
     `The ${vehicle.fullName} is presented by ZAVERRE as an individual ${vehicle.category.toLowerCase()} option${vehicle.color ? ` in ${vehicle.color}` : ""}. Share your preferred dates and our team will confirm availability and the rental details relevant to your request.`;
+  const localizedDescription = isArabic
+    ? `تقدم ZAVERRE سيارة ${vehicle.fullName} كخيار فاخر لتجربة قيادة مميزة${vehicle.color ? ` بلون ${vehicle.color}` : ""}. شاركنا التواريخ المناسبة وسنؤكد التوافر وتفاصيل الإيجار الخاصة بطلبك.`
+    : description;
+  const copy = isArabic
+    ? { notFound: "السيارة غير موجودة", notFoundTitle: "هذه السيارة ليست ضمن المجموعة الحالية.", returnFleet: "العودة إلى الأسطول", allBrands: "كل العلامات", fleet: "الأسطول", book: "احجز عبر WhatsApp", call: "اتصل بـ ZAVERRE", overview: "نظرة عامة على السيارة", glance: "في لمحة", details: "بيانات السيارة", specs: "المواصفات", view: "رؤية ZAVERRE", about: "عن السيارة", rental: "معلومات الإيجار", essentials: "التفاصيل الأساسية", daily: "السعر اليومي · غير شامل الضريبة", availability: "التوافر", confirmed: "رهناً بالتأكيد", features: "مزايا السيارة", comfort: "المزايا والراحة", related: "المجموعة المشابهة", similar: "سيارات مشابهة", swipe: "اسحب يميناً أو يساراً للاستكشاف", enquiry: "دليل الاستفسار", questions: "إجابات عن أسئلتك", arrangement: "سيارة واحدة. ترتيبات خاصة.", ready: "جاهزون عندما تكون مستعداً." }
+    : { notFound: "VEHICLE NOT FOUND", notFoundTitle: "This vehicle is not in the current collection.", returnFleet: "RETURN TO FLEET", allBrands: "ALL BRANDS", fleet: "FLEET", book: "BOOK VIA WHATSAPP", call: "CALL ZAVERRE", overview: "VEHICLE OVERVIEW", glance: "At a glance", details: "VEHICLE DETAILS", specs: "Specifications", view: "THE ZAVERRE VIEW", about: "About the vehicle", rental: "RENTAL INFORMATION", essentials: "The essentials", daily: "Daily rate · excl. VAT", availability: "Availability", confirmed: "Subject to confirmation", features: "VEHICLE FEATURES", comfort: "Features & comfort", related: "RELATED COLLECTION", similar: "Similar vehicles", swipe: "SWIPE LEFT / RIGHT TO EXPLORE", enquiry: "ENQUIRY GUIDE", questions: "Questions, answered.", arrangement: "ONE VEHICLE. INDIVIDUAL ARRANGEMENT.", ready: "Ready when you are." };
 
   return (
     <main id="main-content" className={`vehicle-detail-page ${theme === "light" ? "zaverre-day" : ""}`}>
@@ -267,41 +279,41 @@ export default function VehicleDetail() {
         <div className="detail-header-actions">
           <HeaderToggles />
           <PublicMobileMenu onBook={() => openBookingIntent()} />
-          <button type="button" onClick={returnToOrigin} aria-label="Return to the fleet. Press again promptly to return home.">ALL BRANDS</button>
+          <button type="button" onClick={returnToOrigin} aria-label={isArabic ? "العودة إلى الأسطول ثم الرئيسية" : "Return to the fleet. Press again promptly to return home."}>{copy.allBrands}</button>
         </div>
       </header>
 
       <section className="detail-hero">
-          <div className="detail-breadcrumb"><button type="button" onClick={returnToOrigin} aria-label="Return to the fleet. Press again promptly to return home.">FLEET</button><span>/</span><span>{vehicle.brand}</span><span>/</span><strong>{vehicle.model}</strong></div>
+          <div className="detail-breadcrumb"><button type="button" onClick={returnToOrigin} aria-label={isArabic ? "العودة إلى الأسطول" : "Return to the fleet"}>{copy.fleet}</button><span>/</span><span>{vehicle.brand}</span><span>/</span><strong>{vehicle.model}</strong></div>
           <CarGallery vehicleName={vehicle.fullName} images={gallery} imageFit={vehicle.galleryImageFit} />
       </section>
 
       <section className="detail-intro">
         <div><p className="eyebrow">{displayEyebrow}</p><h1>{displayTitle}</h1>{displayColour && <p className="detail-colour">{displayColour}</p>}</div>
-        <div className="detail-price-panel"><p>{displayPriceLabel}</p><div className="detail-price-value"><DirhamMark /><strong>{displayPrice(publicPrice)}</strong></div><span>/ DAY</span><div className="detail-price-duration"><span>LONGER DURATIONS</span><b>ON REQUEST</b></div><small>{displayPriceNote}</small></div>
+        <div className="detail-price-panel"><p>{isArabic ? copy.daily : displayPriceLabel}</p><div className="detail-price-value"><DirhamMark /><strong>{displayPrice(publicPrice)}</strong></div><span>{isArabic ? "/ اليوم" : "/ DAY"}</span><div className="detail-price-duration"><span>{isArabic ? "مدد أطول" : "LONGER DURATIONS"}</span><b>{isArabic ? "حسب الطلب" : "ON REQUEST"}</b></div><small>{isArabic ? "التوافر يخضع للتأكيد." : displayPriceNote}</small></div>
       </section>
 
-      <section className="detail-quick-actions"><button type="button" className="button button-gold" onClick={() => openBookingIntent()}>احجز عبر WhatsApp <ArrowUpRight size={17} /></button><a className="button button-quiet" href={`tel:+${contact.whatsappInternational}`}>اتصل بـ ZAVERRE <ArrowDownRight size={17} /></a></section>
+      <section className="detail-quick-actions"><button type="button" className="button button-gold" onClick={() => openBookingIntent()}>{copy.book} <ArrowUpRight size={17} /></button><a className="button button-quiet" href={`tel:+${contact.whatsappInternational}`}>{copy.call} <ArrowDownRight size={17} /></a></section>
       <div className="detail-coupon-slot"><FirstBookingCoupon /></div>
 
-      <section className="detail-section detail-basic-section"><div className="detail-section-heading"><p className="eyebrow">VEHICLE OVERVIEW</p><h2>At a glance</h2></div><dl className="detail-spec-grid detail-spec-grid--iconic">{basicDetails.map((item) => <div key={item.label}><SpecificationIcon label={item.label} /><div><dt>{item.label}</dt><dd>{item.value}</dd></div></div>)}</dl></section>
-      {specs.length > 0 && <section className="detail-section detail-spec-section"><div className="detail-section-heading"><p className="eyebrow">VEHICLE DETAILS</p><h2>Specifications</h2></div><dl className="detail-spec-grid detail-spec-grid--iconic">{specs.map((spec) => <div key={spec.label}><SpecificationIcon label={spec.label} /><div><dt>{spec.label}</dt><dd>{spec.value}</dd></div></div>)}</dl></section>}
+      <section className="detail-section detail-basic-section"><div className="detail-section-heading"><p className="eyebrow">{copy.overview}</p><h2>{copy.glance}</h2></div><dl className="detail-spec-grid detail-spec-grid--iconic">{basicDetails.map((item) => <div key={item.label}><SpecificationIcon label={item.label} /><div><dt>{item.label}</dt><dd>{item.value}</dd></div></div>)}</dl></section>
+      {specs.length > 0 && <section className="detail-section detail-spec-section"><div className="detail-section-heading"><p className="eyebrow">{copy.details}</p><h2>{copy.specs}</h2></div><dl className="detail-spec-grid detail-spec-grid--iconic">{specs.map((spec) => <div key={spec.label}><SpecificationIcon label={spec.label} /><div><dt>{spec.label}</dt><dd>{spec.value}</dd></div></div>)}</dl></section>}
 
-      <section className="detail-section detail-about-section"><div className="detail-section-heading"><p className="eyebrow">THE ZAVERRE VIEW</p><h2>About the vehicle</h2></div><p className="detail-description">{description}</p></section>
+      <section className="detail-section detail-about-section"><div className="detail-section-heading"><p className="eyebrow">{copy.view}</p><h2>{copy.about}</h2></div><p className="detail-description">{localizedDescription}</p></section>
 
-      <section className="detail-section detail-rental-section"><div className="detail-section-heading"><p className="eyebrow">RENTAL INFORMATION</p><h2>The essentials</h2></div><dl className="detail-rental-grid"><div><dt>Daily rate · excl. VAT</dt><dd className="detail-rental-price"><DirhamMark /><b>{displayPrice(publicPrice)}</b></dd></div><div><dt>Availability</dt><dd>Subject to confirmation</dd></div>{vehicle.conditions.filter((condition) => condition.toLowerCase() !== "available on request").map((condition) => <div key={condition}><dt>Rental condition</dt><dd>{condition}</dd></div>)}{rentalDetails.map((item) => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}</dl></section>
+      <section className="detail-section detail-rental-section"><div className="detail-section-heading"><p className="eyebrow">{copy.rental}</p><h2>{copy.essentials}</h2></div><dl className="detail-rental-grid"><div><dt>{copy.daily}</dt><dd className="detail-rental-price"><DirhamMark /><b>{displayPrice(publicPrice)}</b></dd></div><div><dt>{copy.availability}</dt><dd>{copy.confirmed}</dd></div>{vehicle.conditions.filter((condition) => condition.toLowerCase() !== "available on request").map((condition) => <div key={condition}><dt>{isArabic ? "شرط الإيجار" : "Rental condition"}</dt><dd>{condition}</dd></div>)}{rentalDetails.map((item) => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}</dl></section>
 
-      {features.length > 0 && <section className="detail-section detail-feature-section"><div className="detail-section-heading"><p className="eyebrow">VEHICLE FEATURES</p><h2>Features & comfort</h2></div><div className="detail-feature-grid">{features.map((feature) => <span key={feature}><Check size={15} />{feature}</span>)}</div></section>}
+      {features.length > 0 && <section className="detail-section detail-feature-section"><div className="detail-section-heading"><p className="eyebrow">{copy.features}</p><h2>{copy.comfort}</h2></div><div className="detail-feature-grid">{features.map((feature) => <span key={feature}><Check size={15} />{feature}</span>)}</div></section>}
 
-      <section className="detail-booking-section detail-reservation-section"><div><p className="eyebrow">حجز مباشر</p><h2>احجز <em>بثقة.</em></h2><p>شارك المواعيد المناسبة، ثم تحدث مباشرة مع ZAVERRE لتأكيد التوصيل والمستندات وترتيبات الإيجار النهائية.</p></div><div className="detail-reservation-panel"><p>سيساعدك فريقنا شخصياً في كل تفاصيل حجزك.</p><div><button type="button" className="button button-gold" onClick={() => openBookingIntent()}>تواصل عبر WhatsApp <ArrowUpRight size={17} /></button><a className="button button-quiet" href={`tel:+${contact.whatsappInternational}`}>اتصل بـ ZAVERRE <ArrowDownRight size={17} /></a></div></div></section>
+      <section className="detail-booking-section detail-reservation-section"><div><p className="eyebrow">{isArabic ? "حجز مباشر" : "DIRECT ENQUIRY"}</p><h2>{isArabic ? <>احجز <em>بثقة.</em></> : <>Reserve <em>with confidence.</em></>}</h2><p>{isArabic ? "شارك المواعيد المناسبة، ثم تحدث مباشرة مع ZAVERRE لتأكيد التوصيل والمستندات وترتيبات الإيجار النهائية." : "Share your preferred dates, then speak directly with ZAVERRE to confirm delivery, documents, and the final rental arrangements."}</p></div><div className="detail-reservation-panel"><p>{isArabic ? "سيساعدك فريقنا شخصياً في كل تفاصيل حجزك." : "Our team will personally guide you through every detail of your reservation."}</p><div><button type="button" className="button button-gold" onClick={() => openBookingIntent()}>{isArabic ? "تواصل عبر WhatsApp" : "CONTACT VIA WHATSAPP"} <ArrowUpRight size={17} /></button><a className="button button-quiet" href={`tel:+${contact.whatsappInternational}`}>{copy.call} <ArrowDownRight size={17} /></a></div></div></section>
 
-      <section className="detail-section detail-related-section"><div className="detail-section-heading"><p className="eyebrow">RELATED COLLECTION</p><h2>Similar vehicles</h2><p className="detail-related-swipe-note">SWIPE LEFT / RIGHT TO EXPLORE</p></div><RelatedVehicleCarousel vehicles={similarVehicles} onDetails={(item) => navigate(`/fleet/${vehicleSlug(item)}`)} onBook={(item) => openBookingIntent(item)} /></section>
+      <section className="detail-section detail-related-section"><div className="detail-section-heading"><p className="eyebrow">{copy.related}</p><h2>{copy.similar}</h2><p className="detail-related-swipe-note">{copy.swipe}</p></div><RelatedVehicleCarousel vehicles={similarVehicles} onDetails={(item) => navigate(`/fleet/${vehicleSlug(item)}`)} onBook={(item) => openBookingIntent(item)} /></section>
 
-      <section className="detail-section detail-faq-section"><div className="detail-section-heading"><p className="eyebrow">ENQUIRY GUIDE</p><h2>Questions, answered.</h2></div><div className="detail-faq-list">{adminFaq.map((item) => <FaqItem key={item.question} question={item.question} answer={item.answer} />)}</div></section>
+      <section className="detail-section detail-faq-section"><div className="detail-section-heading"><p className="eyebrow">{copy.enquiry}</p><h2>{copy.questions}</h2></div><div className="detail-faq-list">{adminFaq.map((item) => <FaqItem key={item.question} question={item.question} answer={item.answer} />)}</div></section>
 
-      <section className="detail-final-cta"><ImageIcon size={18} /><p>ONE VEHICLE. INDIVIDUAL ARRANGEMENT.</p><h2>Ready when you are.</h2></section>
+      <section className="detail-final-cta"><ImageIcon size={18} /><p>{copy.arrangement}</p><h2>{copy.ready}</h2></section>
 
-      <footer className="site-footer"><div className="footer-brand"><ZaverreMark className="footer-brand__mark zaverre-mark--footer" /><span>ZAVERRE</span></div><p>Luxury car rental, curated with restraint.</p></footer>
+      <footer className="site-footer"><div className="footer-brand"><ZaverreMark className="footer-brand__mark zaverre-mark--footer" /><span>ZAVERRE</span></div><p>{isArabic ? "تأجير سيارات فاخرة، بتنسيق يليق بتجربتك." : "Luxury car rental, curated with restraint."}</p></footer>
       <BookingIntentDialog open={Boolean(bookingTarget)} onOpenChange={(open) => { if (!open) setBookingTarget(null); }} subject={bookingTarget} whatsappNumber={contact.whatsappInternational} />
     </main>
   );

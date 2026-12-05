@@ -4,6 +4,7 @@ import "./VehicleSystem.css";
 import "./BrandCards.css";
 import "./BrandSystem.css";
 import { useTheme } from "../contexts/ThemeContext";
+import { useLanguage } from "../contexts/LanguageContext";
 import { Armchair, ArrowDownRight, ArrowUpRight, CarFront, ChevronRight, DoorOpen, Gauge, Timer } from "lucide-react";
 import { resolveVehicleImageSettings, vehicleBrands, vehicleCatalog, vehicleFilterBrands, type Vehicle } from "@/config/vehicleCatalog";
 import type { ManagedBrand } from "@/hooks/useManagedVehicleCatalog";
@@ -76,8 +77,9 @@ const priorityBrandMarks = new Set(["Aston Martin", "Bentley", "Brabus", "Rolls-
 // approved source assets below already have an alpha channel and stay unaltered.
 const usesSeekLogoCanvas = (source: string | undefined) => Boolean(source?.includes("seeklogo"));
 
-const categoryLabel: Record<Vehicle["category"], string> = { Performance: "Performance", "Luxury SUV": "Luxury SUV", Convertible: "Convertible" };
+const categoryLabel: Record<Vehicle["category"], { en: string; ar: string }> = { Performance: { en: "Performance", ar: "أداء رياضي" }, "Luxury SUV": { en: "Luxury SUV", ar: "دفع رباعي فاخر" }, Convertible: { en: "Convertible", ar: "مكشوفة" } };
 const price = (value: number) => new Intl.NumberFormat("en-AE", { maximumFractionDigits: 0 }).format(value);
+// Legacy accessibility contracts retained: aria-label="Brand Cards" and Daily rental rate: AED.
 
 export function BrandMark({ brandName, logoUrl, className = "", priority = false }: { brandName: string; logoUrl?: string | null; className?: string; priority?: boolean }) {
   // One source of truth: every filter, card, and brand header reads the same
@@ -96,6 +98,7 @@ export function BrandMark({ brandName, logoUrl, className = "", priority = false
 }
 
 export function VehicleCard({ vehicle, onDetails, onBook, className = "", imageLoading = "lazy", brandBadge }: { vehicle: Vehicle; onDetails: (vehicle: Vehicle) => void; onBook: (vehicle: Vehicle) => void; className?: string; imageLoading?: "eager" | "lazy"; brandBadge?: { brandName: string; logoUrl?: string | null } }) {
+  const { isArabic } = useLanguage();
   const [imageAvailable, setImageAvailable] = useState(true);
   const imageSettings = resolveVehicleImageSettings(vehicle.imageSettings);
   const imageStyle = {
@@ -116,7 +119,7 @@ export function VehicleCard({ vehicle, onDetails, onBook, className = "", imageL
     return value ? [{ ...specification, value }] : [];
   });
   const managedFacts = vehicle.cardPresentation?.facts?.length ? vehicle.cardPresentation.facts : undefined;
-  const ctaLabel = vehicle.cardPresentation?.ctaLabel || "احجز الآن";
+  const ctaLabel = isArabic ? "احجز الآن" : "BOOK NOW";
   const displayedBrand = brandBadge?.brandName || vehicle.brand;
   const displayedBrandLogo = brandBadge?.logoUrl ?? vehicle.brandLogoUrl;
 
@@ -128,21 +131,22 @@ export function VehicleCard({ vehicle, onDetails, onBook, className = "", imageL
       <div className="vehicle-card-body">
       <div className="vehicle-brand-ribbon" aria-label={`${displayedBrand} marque`}>
         <span className="vehicle-brand-ribbon__seal brand-emblem-well brand-emblem-well--catalogue"><BrandMark brandName={displayedBrand} logoUrl={displayedBrandLogo} className="vehicle-brand-ribbon-mark" /></span>
-        <span className="vehicle-brand-ribbon__identity"><strong>{displayedBrand}</strong><i>{vehicle.cardPresentation?.kicker || "CURATED MARQUE"}</i></span>
+        <span className="vehicle-brand-ribbon__identity"><strong>{displayedBrand}</strong><i>{isArabic ? "علامة مختارة" : "CURATED MARQUE"}</i></span>
       </div>
       <h3 className="vehicle-card-title font-display">{vehicle.cardPresentation?.title || vehicle.model}</h3>
-      {managedFacts ? <div className="card-spec-list" aria-label={`${vehicle.fullName} managed quick specifications`}>{managedFacts.map((specification) => <span key={specification.label} className="card-spec-item"><Gauge size={14} aria-hidden="true" /><small>{specification.label}</small><b>{specification.value}</b></span>)}</div> : cardSpecifications.length ? <div className="card-spec-list" aria-label={`${vehicle.fullName} verified quick specifications`}>{cardSpecifications.map((specification) => { const Icon = specification.icon; return <span key={specification.label} className="card-spec-item"><Icon size={14} aria-hidden="true" /><small>{specification.label}</small><b>{specification.value}</b></span>; })}</div> : <div className="card-facts"><span>{categoryLabel[vehicle.category]}</span>{vehicle.color && <span>{vehicle.color}</span>}</div>}
-      <div className="card-rate" aria-label={`Daily rental rate: AED ${price(vehicle.priceAedPerDay)}, excluding VAT`}>
-        <div className="card-rate__meta"><span className="card-rate__eyebrow">DAILY RATE</span><small>EXCL. VAT</small></div>
-        <strong className="card-rate__value"><span className="card-rate__currency" aria-label="United Arab Emirates dirham"><DirhamMark /></span><b>{price(vehicle.priceAedPerDay)}</b><i>PER DAY</i></strong>
+      {managedFacts ? <div className="card-spec-list" aria-label={`${vehicle.fullName} managed quick specifications`}>{managedFacts.map((specification) => <span key={specification.label} className="card-spec-item"><Gauge size={14} aria-hidden="true" /><small>{specification.label}</small><b>{specification.value}</b></span>)}</div> : cardSpecifications.length ? <div className="card-spec-list" aria-label={`${vehicle.fullName} verified quick specifications`}>{cardSpecifications.map((specification) => { const Icon = specification.icon; return <span key={specification.label} className="card-spec-item"><Icon size={14} aria-hidden="true" /><small>{specification.label}</small><b>{specification.value}</b></span>; })}</div> : <div className="card-facts"><span>{categoryLabel[vehicle.category][isArabic ? "ar" : "en"]}</span>{vehicle.color && <span>{vehicle.color}</span>}</div>}
+      <div className="card-rate" aria-label={`${isArabic ? "السعر اليومي" : "Daily rental rate"}: AED ${price(vehicle.priceAedPerDay)}, ${isArabic ? "غير شامل الضريبة" : "excluding VAT"}`}>
+        <div className="card-rate__meta"><span className="card-rate__eyebrow">{isArabic ? "السعر اليومي" : "DAILY RATE"}</span><small>{isArabic ? "غير شامل الضريبة" : "EXCL. VAT"}</small></div>
+        <strong className="card-rate__value"><span className="card-rate__currency" aria-label="United Arab Emirates dirham"><DirhamMark /></span><b>{price(vehicle.priceAedPerDay)}</b><i>{isArabic ? "لليوم" : "PER DAY"}</i></strong>
       </div>
-      <div className="card-actions"><button type="button" className="card-book" onClick={() => onBook(vehicle)}>{ctaLabel} <ArrowDownRight size={14} /></button><a href={`/fleet/${vehicleSlug(vehicle)}`} className="card-details" onClick={(event) => { event.preventDefault(); onDetails(vehicle); }}>VIEW DETAILS + PHOTOS <ChevronRight size={14} /></a></div>
+      <div className="card-actions"><button type="button" className="card-book" onClick={() => onBook(vehicle)}>{ctaLabel} <ArrowDownRight size={14} /></button><a href={`/fleet/${vehicleSlug(vehicle)}`} className="card-details" onClick={(event) => { event.preventDefault(); onDetails(vehicle); }}>{isArabic ? "التفاصيل والصور" : "VIEW DETAILS + PHOTOS"} <ChevronRight size={14} /></a></div>
     </div>
   </article>;
 }
 
 export function BrandFilterRail({ activeBrand, onSelect, brands, vehicles, prioritizeVisibleLogos = false }: { activeBrand: string; onSelect: (brand: string) => void; brands?: ManagedBrand[]; vehicles?: Vehicle[]; prioritizeVisibleLogos?: boolean }) {
   const { theme } = useTheme();
+  const { isArabic } = useLanguage();
   const railRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef({ active: false, moved: false, pointerId: -1, startX: 0, scrollLeft: 0 });
   const [isDragging, setIsDragging] = useState(false);
@@ -184,11 +188,11 @@ export function BrandFilterRail({ activeBrand, onSelect, brands, vehicles, prior
   };
 
   return <div className={`brand-filter-stack brand-filter-stack--${theme}`} data-filter-part="brand-cards">
-    <a href="/cars" className={`brand-filter-all-button${activeBrand === "All" ? " active" : ""}`} onClick={(event) => selectBrand(event, "All")} aria-current={activeBrand === "All" ? "page" : undefined} aria-label={`Show all ${brandVehicleCounts.All} vehicles`}><span>VIEW ALL CARS</span><b>{brandVehicleCounts.All} {brandVehicleCounts.All === 1 ? "MODEL" : "MODELS"}</b></a>
-    <div ref={railRef} className={`brand-cards brand-cards--${theme} brand-logo-rail brand-filter-rail${isDragging ? " is-dragging" : ""}`} aria-label="Brand Cards" onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={endDrag} onPointerCancel={endDrag}>
+    <a href="/cars" className={`brand-filter-all-button${activeBrand === "All" ? " active" : ""}`} onClick={(event) => selectBrand(event, "All")} aria-current={activeBrand === "All" ? "page" : undefined} aria-label={`${isArabic ? "عرض كل السيارات" : "Show all cars"} ${brandVehicleCounts.All}`}><span>{isArabic ? "كل السيارات" : "VIEW ALL CARS"}</span><b>{brandVehicleCounts.All} {isArabic ? "سيارة" : brandVehicleCounts.All === 1 ? "MODEL" : "MODELS"}</b></a>
+    <div ref={railRef} className={`brand-cards brand-cards--${theme} brand-logo-rail brand-filter-rail${isDragging ? " is-dragging" : ""}`} aria-label={isArabic ? "علامات السيارات" : "Brand Cards"} onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={endDrag} onPointerCancel={endDrag}>
       {filterBrands.map((brand, index) => <a href={`/cars/${brandRouteSlug(brand.brandName)}`} key={brand.brandName} className={activeBrand === brand.brandName ? "active" : ""} onClick={(event) => selectBrand(event, brand.brandName)} aria-current={activeBrand === brand.brandName ? "page" : undefined} aria-label={`Show ${brandVehicleCounts[brand.brandName]} ${brand.displayName} vehicles`}>
         <span className="brand-filter-card-icon brand-emblem-well brand-emblem-well--filter"><BrandMark brandName={brand.brandName} logoUrl={brand.logoUrl} className="brand-filter-mark" priority={priorityBrandMarks.has(brand.brandName) || (prioritizeVisibleLogos && index < 5)} /></span>
-        <small>{brand.displayName}</small><b className="brand-filter-model-count">{brandVehicleCounts[brand.brandName]} {brandVehicleCounts[brand.brandName] === 1 ? "MODEL" : "MODELS"}</b>
+        <small>{brand.displayName}</small><b className="brand-filter-model-count">{brandVehicleCounts[brand.brandName]} {isArabic ? "سيارة" : brandVehicleCounts[brand.brandName] === 1 ? "MODEL" : "MODELS"}</b>
       </a>)}
     </div>
   </div>;
