@@ -1908,3 +1908,30 @@ html:not([data-theme="light"]) #root :is(.card-rate__value, .fleet-browse-count 
   #root .delivery-section .delivery-intro > p:not(.eyebrow) { font-weight: 650 !important; }
   #root .delivery-section .delivery-location-grid li span { font-weight: 800 !important; }
 }
+
+/* Final arrival contrast: never use transparent gradient text on pale cards. */
+#root .delivery-section .eyebrow,
+#root .delivery-section .delivery-intro h2,
+#root .delivery-section .delivery-intro h2 em,
+#root .delivery-section .delivery-intro > p:not(.eyebrow) {
+  background-image: none !important;
+  color: #f6fbf8 !important;
+  -webkit-text-fill-color: #f6fbf8 !important;
+  text-shadow: 0 1px 14px rgba(0,0,0,.28) !important;
+}
+#root .delivery-section .delivery-intro h2 em { color: #ffc58a !important; -webkit-text-fill-color: #ffc58a !important; }
+#root .delivery-section .delivery-policy,
+#root .delivery-section .delivery-location-grid li {
+  background: linear-gradient(145deg, #e8f1ee, #cfdedb) !important;
+  border-color: rgba(255,255,255,.72) !important;
+  box-shadow: 0 12px 25px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.8) !important;
+}
+#root .delivery-section .delivery-policy span,
+#root .delivery-section .delivery-location-grid li span {
+  background-image: none !important;
+  color: #12313a !important;
+  -webkit-text-fill-color: #12313a !important;
+  text-shadow: none !important;
+}
+#root .delivery-section .delivery-policy svg,
+#root .delivery-section .delivery-location-grid li svg { color: #c76535 !important; filter: none !important; }

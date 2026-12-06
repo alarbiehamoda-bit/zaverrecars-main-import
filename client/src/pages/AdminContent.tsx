@@ -7,6 +7,7 @@ import { vehicleCatalog } from "@/config/vehicleCatalog";
 import {
   fallbackHomeHero,
   fallbackHomeVideo,
+  fallbackDeliveryLocations,
   type ManagedHomeHero,
   type ManagedHomeVideo,
 } from "@/hooks/useCmsContent";
@@ -85,6 +86,7 @@ function AdminContentPage() {
   const [homeHero, setHomeHero] = useState<ManagedHomeHero>(fallbackHomeHero);
   const [homeVideo, setHomeVideo] =
     useState<ManagedHomeVideo>(fallbackHomeVideo);
+  const [deliveryLocationText, setDeliveryLocationText] = useState(fallbackDeliveryLocations.locations.join("\n"));
   const [featuredVehicleKeys, setFeaturedVehicleKeys] = useState<string[]>([]);
   const [article, setArticle] = useState<ArticleDraft>(emptyArticle);
   const [faqQuestion, setFaqQuestion] = useState("");
@@ -105,6 +107,13 @@ function AdminContentPage() {
       item => item.settingKey === "homeVideo"
     );
     setHomeVideo(parseHomeVideo(videoRecord?.valueJson));
+    const deliveryRecord = snapshot.data?.settings.find(item => item.settingKey === "deliveryLocations");
+    try {
+      const parsed = JSON.parse(deliveryRecord?.valueJson || "{}");
+      setDeliveryLocationText(Array.isArray(parsed.locations) ? parsed.locations.join("\n") : fallbackDeliveryLocations.locations.join("\n"));
+    } catch {
+      setDeliveryLocationText(fallbackDeliveryLocations.locations.join("\n"));
+    }
     const featuredRecord = snapshot.data?.settings.find(
       item => item.settingKey === "homeFeaturedVehicles"
     );
@@ -142,6 +151,7 @@ function AdminContentPage() {
   const saveFeaturedVehicles = trpc.cms.admin.saveSetting.useMutation({
     onSuccess: refresh,
   });
+  const saveDeliveryLocations = trpc.cms.admin.saveSetting.useMutation({ onSuccess: refresh });
   const importCurrent = trpc.cms.admin.importCurrentContent.useMutation({
     onSuccess: refresh,
   });
@@ -461,7 +471,24 @@ function AdminContentPage() {
       <section className="admin-cms-panel">
         <div className="admin-panel-heading">
           <div>
+            <p className="eyebrow">مواقع الوصول</p>
+            <h2>قائمة التوصيل والاستلام</h2>
+            <p>اكتب موقعًا واحدًا في كل سطر. ستظهر القائمة فورًا في الصفحة الرئيسية مع ترجمتها العربية المعروفة.</p>
+          </div>
+          <button className="button button-gold" disabled={saveDeliveryLocations.isPending} onClick={() => saveDeliveryLocations.mutate({ settingKey: "deliveryLocations", valueJson: JSON.stringify({ locations: deliveryLocationText.split("\n").map(item => item.trim()).filter(Boolean).slice(0, 40) }) })}>
+            <Save size={16} /> {saveDeliveryLocations.isPending ? "جارٍ الحفظ…" : "حفظ المواقع"}
+          </button>
+        </div>
+        <div className="admin-cms-grid">
+          <label className="admin-cms-wide">مواقع التوصيل<textarea rows={8} value={deliveryLocationText} onChange={event => setDeliveryLocationText(event.target.value)} /></label>
+        </div>
+        {saveDeliveryLocations.isSuccess && <p className="admin-success"><Check size={15} /> تم حفظ مواقع الوصول.</p>}
+      </section>
+      <section className="admin-cms-panel">
+        <div className="admin-panel-heading">
+          <div>
             <p className="eyebrow">FEATURED THREE</p>
+            <h2>Homepage vehicle selection</h2>
             <h2>Homepage vehicle selection</h2>
             <p>
               اختر ثلاث مركبات بالضبط. ترتيبها هنا هو ترتيبها في الصفحة
