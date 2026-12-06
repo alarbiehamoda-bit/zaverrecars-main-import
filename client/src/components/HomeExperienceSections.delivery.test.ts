@@ -16,6 +16,8 @@ describe("delivery presentation", () => {
     expect(styles).toContain(".delivery-intro > p:not(.eyebrow) { color: #7b552a;");
     expect(visualPolish).toContain("never use transparent gradient text on pale cards");
     expect(visualPolish).toContain("#e8f1ee");
+    expect(visualPolish).toContain("#ffd447");
+    expect(visualPolish).toContain("Bright arrival copy: highlight the secondary delivery text and journey phrase.");
   });
 
   it("ships Arabic translations for the three published journal articles", () => {

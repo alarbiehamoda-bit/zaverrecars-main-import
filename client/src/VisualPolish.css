@@ -1935,3 +1935,11 @@ html:not([data-theme="light"]) #root :is(.card-rate__value, .fleet-browse-count 
 }
 #root .delivery-section .delivery-policy svg,
 #root .delivery-section .delivery-location-grid li svg { color: #c76535 !important; filter: none !important; }
+
+/* Bright arrival copy: highlight the secondary delivery text and journey phrase. */
+#root .delivery-section .delivery-intro h2 em,
+#root .delivery-section .delivery-intro > p:not(.eyebrow) {
+  color: #ffd447 !important;
+  -webkit-text-fill-color: #ffd447 !important;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, .34) !important;
+}
