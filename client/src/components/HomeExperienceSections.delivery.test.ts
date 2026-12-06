@@ -16,6 +16,8 @@ describe("delivery presentation", () => {
     expect(styles).toContain(".delivery-intro > p:not(.eyebrow) { color: #7b552a;");
     expect(visualPolish).toContain("never use transparent gradient text on pale cards");
     expect(visualPolish).toContain("#e8f1ee");
+    expect(visualPolish).toContain("font-size: clamp(15px, 2.4vw, 19px)");
+    expect(visualPolish).toContain("stroke-width: 2.8");
   });
 
   it("ships Arabic translations for the three published journal articles", () => {
