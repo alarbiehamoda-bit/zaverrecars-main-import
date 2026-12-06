@@ -1,4 +1,4 @@
-import { and, asc, desc, eq } from "drizzle-orm";
+import { and, asc, desc, eq, or } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import {
   adminRoles,
@@ -519,15 +519,16 @@ export async function getPublicCmsContent() {
 
 export async function getAdminCmsSnapshot() {
   const db = await getDb();
-  if (!db) return { settings: [], journal: [], faqs: [], bookings: [], leadActivity: [] };
-  const [settings, journal, faqs, bookings, leadActivity] = await Promise.all([
+  if (!db) return { settings: [], journal: [], faqs: [], bookings: [], leadActivity: [], coupons: [] };
+  const [settings, journal, faqs, bookings, leadActivity, coupons] = await Promise.all([
     db.select().from(contentSettings),
     db.select().from(journalEntries).orderBy(asc(journalEntries.sortOrder), asc(journalEntries.id)),
     db.select().from(siteFaqEntries).orderBy(asc(siteFaqEntries.sortOrder), asc(siteFaqEntries.id)),
     db.select().from(bookingEnquiries).orderBy(desc(bookingEnquiries.createdAt), desc(bookingEnquiries.id)),
     db.select().from(adminActivityLog).where(eq(adminActivityLog.subjectType, "lead")).orderBy(desc(adminActivityLog.createdAt), desc(adminActivityLog.id)).limit(200),
+    db.select().from(firstBookingCoupons).orderBy(desc(firstBookingCoupons.createdAt), desc(firstBookingCoupons.id)),
   ]);
-  return { settings, journal, faqs, bookings, leadActivity };
+  return { settings, journal, faqs, bookings, leadActivity, coupons };
 }
 
 export async function upsertContentSetting(values: typeof contentSettings.$inferInsert) {
@@ -597,6 +598,14 @@ export function normaliseCouponPhone(phone: string) {
   return digits;
 }
 
+export function normaliseCouponEmail(email: string) {
+  const normalized = email.trim().toLowerCase();
+  if (!normalized || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalized)) {
+    throw new Error("Please enter a valid email address");
+  }
+  return normalized;
+}
+
 export function createCouponCode() {
   return `ZVR10-${crypto.randomUUID().replace(/-/g, "").slice(0, 8).toUpperCase()}`;
 }
@@ -605,12 +614,15 @@ export async function issueFirstBookingCoupon(values: { fullName: string; phone:
   const db = await getDb();
   if (!db) throw new Error("Database is not available");
   const phoneNormalized = normaliseCouponPhone(values.phone);
+  const emailNormalized = values.email?.trim() ? normaliseCouponEmail(values.email) : null;
   const [existing] = await db
-    .select({ id: firstBookingCoupons.id })
+    .select({ id: firstBookingCoupons.id, couponCode: firstBookingCoupons.couponCode })
     .from(firstBookingCoupons)
-    .where(eq(firstBookingCoupons.phoneNormalized, phoneNormalized))
+    .where(emailNormalized
+      ? or(eq(firstBookingCoupons.phoneNormalized, phoneNormalized), eq(firstBookingCoupons.emailNormalized, emailNormalized))
+      : eq(firstBookingCoupons.phoneNormalized, phoneNormalized))
     .limit(1);
-  if (existing) return { status: "already-issued" as const };
+  if (existing) return { status: "already-issued" as const, couponCode: existing.couponCode };
 
   const couponCode = createCouponCode();
   try {
@@ -619,13 +631,43 @@ export async function issueFirstBookingCoupon(values: { fullName: string; phone:
       phone: values.phone,
       phoneNormalized,
       email: values.email || null,
+      emailNormalized,
       couponCode,
       discountPercent: 10,
     });
     return { status: "issued" as const, couponCode };
   } catch (error) {
     const message = error instanceof Error ? error.message : "";
-    if (/duplicate|unique/i.test(message)) return { status: "already-issued" as const };
+    if (/duplicate|unique/i.test(message)) {
+      const [duplicate] = await db.select({ couponCode: firstBookingCoupons.couponCode }).from(firstBookingCoupons).where(emailNormalized
+        ? or(eq(firstBookingCoupons.phoneNormalized, phoneNormalized), eq(firstBookingCoupons.emailNormalized, emailNormalized))
+        : eq(firstBookingCoupons.phoneNormalized, phoneNormalized)).limit(1);
+      return { status: "already-issued" as const, couponCode: duplicate?.couponCode };
+    }
     throw error;
   }
+}
+
+export async function validateFirstBookingCoupon(values: { couponCode: string; phone?: string | null; email?: string | null }) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  const code = values.couponCode.trim().toUpperCase();
+  const [coupon] = await db.select().from(firstBookingCoupons).where(eq(firstBookingCoupons.couponCode, code)).limit(1);
+  if (!coupon) throw new Error("Invalid first-booking coupon");
+  if (coupon.status !== "issued") throw new Error("This coupon has already been used");
+  const phoneNormalized = values.phone?.trim() ? normaliseCouponPhone(values.phone) : null;
+  const emailNormalized = values.email?.trim() ? normaliseCouponEmail(values.email) : null;
+  if (!(Boolean(phoneNormalized && phoneNormalized === coupon.phoneNormalized) || Boolean(emailNormalized && emailNormalized === coupon.emailNormalized))) {
+    throw new Error("Coupon details do not match the customer");
+  }
+  return coupon;
+}
+
+export async function redeemFirstBookingCoupon(values: { couponCode: string; phone?: string | null; email?: string | null; bookingId: number }) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  const coupon = await validateFirstBookingCoupon(values);
+  const result = await db.update(firstBookingCoupons).set({ status: "redeemed", usedAt: new Date(), usedBookingId: values.bookingId }).where(and(eq(firstBookingCoupons.id, coupon.id), eq(firstBookingCoupons.status, "issued")));
+  if (!result[0]?.affectedRows) throw new Error("This coupon has already been used");
+  return coupon;
 }

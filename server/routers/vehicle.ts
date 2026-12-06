@@ -4,6 +4,8 @@ import {
   importAdminVehicleSheet,
   bulkUpdateAdminVehiclePrices,
   createBookingEnquiry,
+  redeemFirstBookingCoupon,
+  validateFirstBookingCoupon,
   getAdminVehicleDetail,
   getPublicVehicleDetail,
   listPublicVehicleContent,
@@ -42,6 +44,7 @@ export const vehicleRouter = router({
         fullName: z.string().trim().min(2).max(255),
         phone: z.string().trim().min(4).max(80).optional(),
         email: z.string().trim().email().max(320).optional().or(z.literal("")),
+        couponCode: z.string().trim().max(48).optional().or(z.literal("")),
         pickupDate: z.string().max(32).optional(),
         returnDate: z.string().max(32).optional(),
         pickupLocation: z.string().trim().max(255).optional(),
@@ -59,10 +62,14 @@ export const vehicleRouter = router({
     )
     .mutation(async ({ input }) => {
       const trackingId = `ZVR-${nanoid(10).toUpperCase()}`;
+      if (input.couponCode) {
+        await validateFirstBookingCoupon({ couponCode: input.couponCode, phone: input.phone || null, email: input.email || null });
+      }
       const id = await createBookingEnquiry({
         ...input,
         trackingId,
         email: input.email || null,
+        couponCode: input.couponCode ? input.couponCode.toUpperCase() : null,
         phone: input.phone || null,
         pickupDate: input.pickupDate || null,
         returnDate: input.returnDate || null,
@@ -75,7 +82,13 @@ export const vehicleRouter = router({
         utmTerm: input.utmTerm || null,
         utmContent: input.utmContent || null,
       });
+      if (input.couponCode) {
+        await redeemFirstBookingCoupon({ couponCode: input.couponCode, phone: input.phone || null, email: input.email || null, bookingId: Number(id) });
+      }
       await recordAdminActivity({ actorUserId: null, action: "lead.created", subjectType: "lead", subjectKey: trackingId, detailsJson: JSON.stringify({ id, vehicleKey: input.vehicleKey, source: input.source }) });
+      if (input.couponCode) {
+        await recordAdminActivity({ actorUserId: null, action: "coupon.redeemed", subjectType: "lead", subjectKey: trackingId, detailsJson: JSON.stringify({ couponCode: input.couponCode.toUpperCase(), bookingId: id }) });
+      }
       try {
         await notifyOwner({
           title: `New ZAVERRE lead · ${input.vehicleKey}`,

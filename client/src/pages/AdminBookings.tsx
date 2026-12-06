@@ -3,6 +3,7 @@ import DashboardLayout from "@/components/DashboardLayout";
 import { trpc } from "@/lib/trpc";
 import {
   CalendarDays,
+  Copy,
   ExternalLink,
   Mail,
   MapPin,
@@ -49,6 +50,9 @@ function AdminBookingsPage() {
   const updateStatus = trpc.cms.admin.updateBookingStatus.useMutation({
     onSuccess: () => utils.cms.admin.snapshot.invalidate(),
   });
+  const copyCode = async (code: string) => {
+    try { await navigator.clipboard.writeText(code); } catch { /* clipboard may be unavailable in older WebViews */ }
+  };
 
   return (
     <main className="admin-cms-page">
@@ -69,6 +73,23 @@ function AdminBookingsPage() {
           تحديث العملاء
         </button>
       </header>
+      <section className="admin-cms-panel">
+        <div className="admin-panel-heading">
+          <div><p className="eyebrow">First-booking offers</p><h2>{snapshot.data?.coupons.length || 0} كوبون محفوظ</h2></div>
+          <span className="admin-panel-note">مرتبط بالاسم والهاتف والبريد داخل CRM</span>
+        </div>
+        <div className="booking-record-list">
+          {snapshot.data?.coupons.map(coupon => (
+            <article className="booking-record booking-record--coupon" key={coupon.id}>
+              <div className="booking-record-main">
+                <div className="booking-record-title"><strong>{coupon.fullName}</strong><span>{new Date(coupon.createdAt).toLocaleString()}</span></div>
+                <div className="booking-record-meta"><span><Phone size={15} />{coupon.phone}</span>{coupon.email && <span><Mail size={15} />{coupon.email}</span>}<span>{coupon.discountPercent}% خصم</span></div>
+              </div>
+              <div className="booking-record-actions"><code>{coupon.couponCode}</code><button type="button" onClick={() => void copyCode(coupon.couponCode)} title="نسخ الكود"><Copy size={15} /> نسخ</button><span>{coupon.status === "redeemed" ? "تم استخدامه" : coupon.status === "void" ? "ملغى" : "صالح"}</span></div>
+            </article>
+          ))}
+        </div>
+      </section>
       <section className="admin-cms-panel">
         <div className="admin-panel-heading">
           <div>

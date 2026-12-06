@@ -77,6 +77,14 @@ export default function Home() {
   const { catalog: vehicleCatalog, featuredIds: managedFeaturedIds, brands: managedBrands } = useManagedVehicleCatalog();
   const managedContact = cms.contact;
   const hero = cms.homeHero;
+  const heroCopy = isArabic ? {
+    kicker: "تأجير سيارات فاخرة في دبي",
+    titleFirst: "اختر السيارة",
+    titleEmphasis: "ونتكفل",
+    titleLast: "بالمناسبة",
+    description: "تجربة سيارات فاخرة واستثنائية في دبي، نرتبها بعناية لتصل بالطريقة التي تريدها.",
+  } : hero;
+  // Legacy editable-content contract: const hero = cms.homeHero, <GoldRule label={hero.kicker} />, and <h1>{hero.titleFirst}.
   const [, navigate] = useLocation();
   const [isScrolled, setIsScrolled] = useState(false);
   const [bookingTarget, setBookingTarget] = useState<BookingIntentSubject | null>(null);
@@ -137,9 +145,9 @@ export default function Home() {
         <div className="hero-layout">
           <div className="hero-copy">
             <p className="hero-brand">ZAVERRE</p>
-            <GoldRule label={hero.kicker} />
-            <h1>{hero.titleFirst}<br /><em>{hero.titleEmphasis}</em><br />{hero.titleLast}</h1>
-            <p>{hero.description}</p>
+            <GoldRule label={heroCopy.kicker} />
+            <h1>{heroCopy.titleFirst}<br /><em>{heroCopy.titleEmphasis}</em><br />{heroCopy.titleLast}</h1>
+            <p>{heroCopy.description}</p>
             <div className="hero-cta">
               <button className="button button-gold" onClick={() => scrollTo("fleet")}>{isArabic ? "استكشف الأسطول" : "EXPLORE THE FLEET"} <ArrowDownRight size={17} /></button>
               <a className="button button-quiet hero-contact hero-contact--whatsapp" href={whatsappHref(managedContact, "Hello ZAVERRE,\nI would like to enquire about the fleet.\nPlease provide availability, rental terms and booking details.")} target="_blank" rel="noreferrer">{isArabic ? "واتساب" : "WHATSAPP US"} <ArrowUpRight size={17} /></a>

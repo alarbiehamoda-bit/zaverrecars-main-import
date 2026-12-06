@@ -93,6 +93,7 @@ export const bookingEnquiries = mysqlTable("bookingEnquiries", {
   fullName: varchar("fullName", { length: 255 }).notNull(),
   phone: varchar("phone", { length: 80 }),
   email: varchar("email", { length: 320 }),
+  couponCode: varchar("couponCode", { length: 48 }),
   pickupDate: varchar("pickupDate", { length: 32 }),
   returnDate: varchar("returnDate", { length: 32 }),
   pickupLocation: varchar("pickupLocation", { length: 255 }),
@@ -164,17 +165,23 @@ export const siteFaqEntries = mysqlTable("siteFaqEntries", {
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
 });
 
-/** One first-booking discount per normalized phone number. */
+/** One first-booking discount per normalized phone number or email address. */
 export const firstBookingCoupons = mysqlTable("firstBookingCoupons", {
   id: int("id").autoincrement().primaryKey(),
   fullName: varchar("fullName", { length: 255 }).notNull(),
   phone: varchar("phone", { length: 80 }).notNull(),
   phoneNormalized: varchar("phoneNormalized", { length: 32 }).notNull().unique(),
   email: varchar("email", { length: 320 }),
+  emailNormalized: varchar("emailNormalized", { length: 320 }),
   couponCode: varchar("couponCode", { length: 48 }).notNull().unique(),
   discountPercent: int("discountPercent").default(10).notNull(),
+  status: mysqlEnum("status", ["issued", "redeemed", "void"]).default("issued").notNull(),
+  usedAt: timestamp("usedAt"),
+  usedBookingId: int("usedBookingId"),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
-});
+}, (table) => [
+  index("firstBookingCoupons_email_idx").on(table.emailNormalized),
+]);
 
 /** Configurable administrator roles. Capability strings are evaluated only on the server. */
 export const adminRoles = mysqlTable("adminRoles", {
