@@ -18,6 +18,8 @@ describe("delivery presentation", () => {
     expect(visualPolish).toContain("#e8f1ee");
     expect(visualPolish).toContain("#ffd447");
     expect(visualPolish).toContain("Bright arrival headings: highlight only the small label and the emphasized journey line.");
+    expect(visualPolish).toContain("#fff4dc");
+    expect(visualPolish).toContain("Final delivery legibility: light location names on deep cards, yellow headings stay explicit.");
   });
 
   it("ships Arabic translations for the three published journal articles", () => {
