@@ -1935,34 +1935,3 @@ html:not([data-theme="light"]) #root :is(.card-rate__value, .fleet-browse-count 
 }
 #root .delivery-section .delivery-policy svg,
 #root .delivery-section .delivery-location-grid li svg { color: #c76535 !important; filter: none !important; }
-
-/* Requested arrival-title mix: crisp white lead line with a saturated yellow emphasis. */
-#root .delivery-section .delivery-intro h2 {
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
-  font-weight: 800 !important;
-  text-shadow: 0 2px 18px rgba(0,0,0,.34) !important;
-}
-#root .delivery-section .delivery-intro h2 em {
-  color: #ffd447 !important;
-  -webkit-text-fill-color: #ffd447 !important;
-  font-weight: 800 !important;
-  text-shadow: 0 2px 16px rgba(255,196,55,.28) !important;
-}
-#root .delivery-section .delivery-location-grid li {
-  border: 2px solid rgba(255,255,255,.84) !important;
-}
-#root .delivery-section .delivery-location-grid li span {
-  color: #082f3d !important;
-  -webkit-text-fill-color: #082f3d !important;
-  font-size: clamp(16px, 2.6vw, 20px) !important;
-  font-weight: 900 !important;
-  text-shadow: 0 1px 0 rgba(255,255,255,.55) !important;
-}
-#root .delivery-section .delivery-location-grid li svg {
-  color: #f07832 !important;
-  height: 23px !important;
-  stroke: #f07832 !important;
-  stroke-width: 3 !important;
-  width: 23px !important;
-}
