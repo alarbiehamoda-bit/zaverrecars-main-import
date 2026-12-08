@@ -253,3 +253,17 @@ html[data-theme="light"] #root .site-footer .footer-brand > span { color: #0a9fd
   stroke: #8a5a43 !important;
   -webkit-text-fill-color: #8a5a43 !important;
 }
+
+/* Delivery-only contrast boost for small screens and dark surfaces. */
+#root .delivery-section .delivery-intro h2 em,
+#root .delivery-section .delivery-location-grid li span {
+  color: #ffb347 !important;
+  -webkit-text-fill-color: #ffb347 !important;
+  font-weight: 800 !important;
+  text-shadow: 0 1px 12px rgba(255, 179, 71, .3) !important;
+}
+#root .delivery-section .delivery-location-grid li svg {
+  color: #d58a52 !important;
+  stroke: #d58a52 !important;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, .35));
+}
