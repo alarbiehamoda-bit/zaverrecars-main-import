@@ -453,3 +453,138 @@ html[data-theme="light"] #root .site-footer .footer-brand > span { color: #0a9fd
   #root .delivery-section .delivery-location-grid li { border-radius: 24px !important; min-height: 92px; }
   #root .delivery-section .delivery-location-grid li span { font-size: .92rem !important; }
 }
+
+/* Radical delivery-section redesign: independent editorial layout matching the supplied reference. */
+#root .delivery-section {
+  background: linear-gradient(160deg, #061923 0%, #082b37 50%, #041b26 100%) !important;
+  padding: clamp(70px, 10vw, 150px) 20px !important;
+}
+#root .delivery-section .delivery-inner {
+  display: grid !important;
+  gap: clamp(34px, 5vw, 72px) !important;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr) !important;
+  max-width: 1240px !important;
+}
+#root .delivery-section .delivery-reference-intro {
+  align-self: start;
+  max-width: 620px;
+  padding-top: 6px;
+}
+#root .delivery-section .delivery-reference-eyebrow {
+  align-items: center;
+  color: #f4c64f !important;
+  display: flex;
+  font-size: 12px !important;
+  gap: 18px;
+  letter-spacing: .22em;
+  margin-bottom: 25px;
+}
+#root .delivery-section .delivery-reference-eyebrow i {
+  background: #f4c64f;
+  display: block;
+  height: 2px;
+  width: 190px;
+}
+#root .delivery-section .delivery-reference-intro h2 {
+  color: #fffaf0 !important;
+  font-size: clamp(50px, 6.6vw, 96px) !important;
+  line-height: .86 !important;
+  margin: 0 !important;
+}
+#root .delivery-section .delivery-reference-intro h2 em {
+  color: #f4c64f !important;
+  display: inline-block;
+  font-style: italic;
+  margin-top: 12px;
+  text-shadow: 0 5px 24px rgba(244, 198, 79, .16) !important;
+}
+#root .delivery-section .delivery-reference-intro > p:not(.eyebrow) {
+  color: #f7f8f4 !important;
+  font-size: clamp(15px, 1.45vw, 19px) !important;
+  line-height: 1.85 !important;
+  margin-top: 42px !important;
+  max-width: 600px;
+}
+#root .delivery-section .delivery-reference-policy {
+  align-items: center;
+  background: rgba(8, 34, 44, .72) !important;
+  border: 2px solid #edbe43 !important;
+  border-radius: 999px !important;
+  display: flex;
+  gap: 16px;
+  margin-top: 38px;
+  min-height: 82px;
+  padding: 13px 24px !important;
+}
+#root .delivery-section .delivery-reference-policy .delivery-policy-icon {
+  align-items: center;
+  border-right: 1px solid rgba(244, 198, 79, .7);
+  color: #f4c64f !important;
+  display: inline-flex;
+  min-height: 48px;
+  padding-right: 16px;
+}
+#root .delivery-section .delivery-reference-policy > span:last-child {
+  color: #fffaf0 !important;
+  font-size: 12px !important;
+  font-weight: 850 !important;
+  letter-spacing: .06em;
+  line-height: 1.5;
+}
+#root .delivery-section .delivery-location-grid {
+  align-content: start;
+  gap: 18px !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  margin: 0 !important;
+  padding-top: 64px;
+}
+#root .delivery-section .delivery-reference-card,
+#root .delivery-section .delivery-reference-card:is(:hover, :focus, :focus-visible, :active) {
+  align-items: center;
+  background: linear-gradient(145deg, rgba(34, 69, 76, .9), rgba(9, 40, 50, .96)) !important;
+  border: 2px solid rgba(239, 193, 71, .84) !important;
+  border-radius: 27px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 16px 30px rgba(0, 0, 0, .2) !important;
+  display: flex;
+  gap: 17px;
+  min-height: 112px;
+  outline: none !important;
+  padding: 18px 22px !important;
+  transform: none !important;
+}
+#root .delivery-section .delivery-location-card__icon {
+  align-items: center;
+  color: #f4c64f !important;
+  display: inline-flex;
+  flex: 0 0 34px;
+  justify-content: center;
+}
+#root .delivery-section .delivery-location-card__icon svg {
+  color: #f4c64f !important;
+  stroke: #f4c64f !important;
+}
+#root .delivery-section .delivery-reference-card > span:last-child {
+  color: #fffaf0 !important;
+  font-size: clamp(15px, 1.45vw, 20px) !important;
+  font-weight: 800 !important;
+  line-height: 1.25;
+  text-shadow: none !important;
+}
+@media (max-width: 820px) {
+  #root .delivery-section { padding: 58px 18px 78px !important; }
+  #root .delivery-section .delivery-inner { display: block !important; }
+  #root .delivery-section .delivery-reference-intro { max-width: none; }
+  #root .delivery-section .delivery-reference-intro h2 { font-size: clamp(49px, 13vw, 78px) !important; }
+  #root .delivery-section .delivery-location-grid { padding-top: 34px; }
+}
+@media (max-width: 520px) {
+  #root .delivery-section .delivery-reference-eyebrow { font-size: 10px !important; gap: 12px; }
+  #root .delivery-section .delivery-reference-eyebrow i { width: 105px; }
+  #root .delivery-section .delivery-reference-policy { border-radius: 25px !important; min-height: 96px; padding: 12px 15px !important; }
+  #root .delivery-section .delivery-reference-policy > span:last-child { font-size: 10px !important; }
+  #root .delivery-section .delivery-location-grid { gap: 12px !important; }
+  #root .delivery-section .delivery-reference-card { border-radius: 22px !important; gap: 9px; min-height: 90px; padding: 12px !important; }
+  #root .delivery-section .delivery-location-card__icon { flex-basis: 25px; }
+  #root .delivery-section .delivery-location-card__icon svg { height: 25px; width: 25px; }
+  #root .delivery-section .delivery-reference-card > span:last-child { font-size: .82rem !important; }
+}

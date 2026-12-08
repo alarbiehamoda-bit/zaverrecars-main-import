@@ -31,21 +31,21 @@ export function DeliveryLocationsSection() {
   return (
     <section className="delivery-section" id="delivery" aria-labelledby="delivery-title">
       <div className="delivery-inner">
-        <div className="delivery-intro">
-          <p className="eyebrow">{isArabic ? "مواقع التوصيل" : "DELIVERY LOCATIONS"}</p>
+        <div className="delivery-intro delivery-reference-intro">
+          <p className="eyebrow delivery-reference-eyebrow"><span>{isArabic ? "مواقع التوصيل" : "DELIVERY LOCATIONS"}</span><i aria-hidden="true" /></p>
           <h2 id="delivery-title">
             {isArabic ? <>وصول محسوب.<br /><em>من أي مكان تبدأ رحلتك.</em></> : <>Considered arrival.<br /><em>Wherever the journey starts.</em></>}
           </h2>
           <p>{isArabic ? "نراجع السيارة وموقع وموعد التوصيل مع طلبك، ثم نؤكد الترتيبات والتكلفة قبل إتمام الحجز." : "ZAVERRE reviews the collection or delivery location and timing with your enquiry, then confirms the arrangement and applicable cost before booking."}</p>
-          <div className="delivery-policy">
-            <Truck size={19} />
+          <div className="delivery-policy delivery-reference-policy">
+            <span className="delivery-policy-icon"><Truck size={24} /></span>
             <span>{isArabic ? "تُؤكَّد ترتيبات التوصيل والرسوم حسب الموقع" : "Delivery arrangements and fees are confirmed by location"}</span>
           </div>
         </div>
         <ul className="delivery-location-grid" aria-label={isArabic ? "مواقع التوصيل المتاحة" : "Available delivery locations"}>
           {deliveryLocations.map((location) => (
-            <li key={location}>
-              <MapPin size={15} aria-hidden="true" />
+            <li key={location} className="delivery-reference-card">
+              <span className="delivery-location-card__icon"><MapPin size={30} aria-hidden="true" /></span>
               <span>{isArabic ? deliveryLocationArabic[location] ?? location : location}</span>
             </li>
           ))}
