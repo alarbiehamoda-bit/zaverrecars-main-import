@@ -13,7 +13,7 @@ describe("delivery presentation", () => {
   });
 
   it("locks the reference layout above legacy presentation rules", () => {
-    expect(section).toContain('className="delivery-section delivery-faq-match"');
+    expect(section).toContain("home-faq-section home-faq-reference delivery-section delivery-faq-match");
     expect(section).toContain("delivery-reference-intro");
     expect(section).toContain("delivery-reference-policy");
     expect(section).toContain("delivery-reference-card");
@@ -23,7 +23,7 @@ describe("delivery presentation", () => {
   });
 
   it("uses the same composition classes as the rental questions section", () => {
-    expect(section).toContain('className="delivery-section delivery-faq-match"');
+    expect(section).toContain("home-faq-section home-faq-reference delivery-section delivery-faq-match");
     expect(section).toContain("delivery-inner home-faq-inner");
     expect(section).toContain("delivery-reference-intro home-faq-reference-intro");
     expect(section).toContain("home-faq-reference-list");

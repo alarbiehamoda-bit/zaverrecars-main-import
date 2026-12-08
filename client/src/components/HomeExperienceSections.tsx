@@ -29,8 +29,8 @@ const journalArabic: Record<string, { eyebrow: string; title: string }> = {
 export function DeliveryLocationsSection() {
   const { isArabic } = useLanguage();
   return (
-    <section className="delivery-section delivery-faq-match" id="delivery" aria-labelledby="delivery-title">
-      <div className="delivery-inner home-faq-inner">
+    <section className="home-faq-section home-faq-reference delivery-section delivery-faq-match" id="delivery" aria-labelledby="delivery-title">
+      <div className="home-faq-inner delivery-inner">
         <div className="delivery-intro delivery-reference-intro home-faq-reference-intro">
           <p className="eyebrow delivery-reference-eyebrow home-faq-reference-eyebrow"><span>{isArabic ? "مواقع التوصيل" : "DELIVERY LOCATIONS"}</span><i aria-hidden="true" /></p>
           <h2 id="delivery-title">
@@ -42,7 +42,7 @@ export function DeliveryLocationsSection() {
             <span>{isArabic ? "تُؤكَّد ترتيبات التوصيل والرسوم حسب الموقع" : "Delivery arrangements and fees are confirmed by location"}</span>
           </div>
         </div>
-        <ul className="delivery-location-grid home-faq-reference-list" aria-label={isArabic ? "مواقع التوصيل المتاحة" : "Available delivery locations"}>
+        <ul className="home-faq-list home-faq-reference-list delivery-location-grid" aria-label={isArabic ? "مواقع التوصيل المتاحة" : "Available delivery locations"}>
           {deliveryLocations.map((location) => (
             <li key={location} className="delivery-reference-card home-faq-reference-item">
               <span className="delivery-location-card__icon"><MapPin size={30} aria-hidden="true" /></span>
