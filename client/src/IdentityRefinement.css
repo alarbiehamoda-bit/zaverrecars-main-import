@@ -330,3 +330,43 @@ html[data-theme="light"] #root .site-footer .footer-brand > span { color: #0a9fd
   font-weight: 600 !important;
   text-shadow: 0 2px 14px rgba(255, 154, 77, .24) !important;
 }
+
+/* Delivery-only interaction reset: location cards remain visually stable without selection glow. */
+#root .delivery-section .delivery-location-grid li:is(:hover, :focus, :focus-visible, :active) {
+  background: linear-gradient(135deg, #f7ead3 0%, #d9bd91 100%) !important;
+  border-color: rgba(255, 247, 228, .82) !important;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, .22), inset 0 1px 0 rgba(255, 255, 255, .55) !important;
+  color: inherit !important;
+  outline: none !important;
+  transform: none !important;
+}
+#root .delivery-section .delivery-location-grid li::selection,
+#root .delivery-section .delivery-location-grid li span::selection {
+  background: transparent;
+  color: inherit;
+}
+
+/* Delivery-only ivory removal: restore dark teal cards while preserving high-contrast copy. */
+#root .delivery-section .delivery-policy {
+  background: linear-gradient(135deg, #173b4a 0%, #102b38 100%) !important;
+  border-color: rgba(255, 209, 102, .58) !important;
+}
+#root .delivery-section .delivery-policy :is(span, svg) {
+  color: #ffd166 !important;
+  -webkit-text-fill-color: #ffd166 !important;
+}
+#root .delivery-section .delivery-location-grid li,
+#root .delivery-section .delivery-location-grid li:is(:hover, :focus, :focus-visible, :active) {
+  background: linear-gradient(145deg, #173e4e 0%, #102b38 100%) !important;
+  border-color: rgba(255, 209, 102, .34) !important;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, .22) !important;
+}
+#root .delivery-section .delivery-location-grid li span {
+  color: #ffb347 !important;
+  -webkit-text-fill-color: #ffb347 !important;
+  text-shadow: 0 1px 10px rgba(255, 179, 71, .22) !important;
+}
+#root .delivery-section .delivery-location-grid li svg {
+  color: #d58a52 !important;
+  stroke: #d58a52 !important;
+}
