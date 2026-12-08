@@ -1,8 +1,7 @@
-import { journalArticles, journalArticleArabic } from "@/config/homeContent";
+import { journalArticles } from "@/config/homeContent";
 import { useCmsContent } from "@/hooks/useCmsContent";
 import { PublicMobileMenu } from "@/components/PublicMobileMenu";
 import { useTheme } from "@/contexts/ThemeContext";
-import { useLanguage } from "@/contexts/LanguageContext";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "wouter";
@@ -26,11 +25,10 @@ function JournalVisual({ src, alt, title }: { src: string; alt: string; title: s
 export default function JournalArticle({ params }: { params: { slug: string } }) {
   const content = useCmsContent();
   const { theme } = useTheme();
-  const { isArabic } = useLanguage();
   const [, navigate] = useLocation();
   const journalBackPressRef = useRef<number | null>(null);
   const managed = content.data?.journal.find((item) => item.slug === params.slug);
-  const baseArticle = managed ? {
+  const article = managed ? {
     slug: managed.slug,
     eyebrow: managed.eyebrow,
     title: managed.title,
@@ -39,8 +37,6 @@ export default function JournalArticle({ params }: { params: { slug: string } })
     imageAlt: managed.imageAlt,
     paragraphs: (() => { try { return JSON.parse(managed.paragraphsJson) as string[]; } catch { return []; } })(),
   } : journalArticles.find((item) => item.slug === params.slug);
-  const translation = isArabic ? journalArticleArabic[params.slug] : undefined;
-  const article = baseArticle && translation ? { ...baseArticle, ...translation } : baseArticle;
 
   useEffect(() => () => {
     if (journalBackPressRef.current !== null) window.clearTimeout(journalBackPressRef.current);

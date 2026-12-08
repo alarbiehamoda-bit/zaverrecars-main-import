@@ -26,12 +26,11 @@ export function BookingIntentDialog({ open, onOpenChange, subject, whatsappNumbe
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
-  const [couponCode, setCouponCode] = useState("");
   const { isArabic } = useLanguage();
   const copy = isArabic ? {
-    title: "خطّط لطلبك", description: "شارك المواعيد المناسبة لـ", saved: "سيتم حفظ طلبك بأمان لفريق ZAVERRE ثم فتح WhatsApp مع رقم مرجعي للمتابعة.", name: "الاسم الكامل", phone: "رقم WhatsApp", email: "البريد الإلكتروني", coupon: "كود خصم أول حجز", couponHint: "قدّمه أثناء الحجز لتطبيق الخصم", optional: "اختياري", pickup: "تاريخ الاستلام المفضل", returnDate: "تاريخ الإرجاع المفضل", delivery: "طريقة الاستلام أو التوصيل", confirm: "يتم التأكيد مع ZAVERRE", hotel: "الفندق أو السكن", airport: "المطار", other: "موقع آخر", continue: "المتابعة إلى WhatsApp", skip: "المتابعة دون تفاصيل",
+    title: "خطّط لطلبك", description: "شارك المواعيد المناسبة لـ", saved: "سيتم حفظ طلبك بأمان لفريق ZAVERRE ثم فتح WhatsApp مع رقم مرجعي للمتابعة.", name: "الاسم الكامل", phone: "رقم WhatsApp", email: "البريد الإلكتروني", optional: "اختياري", pickup: "تاريخ الاستلام المفضل", returnDate: "تاريخ الإرجاع المفضل", delivery: "طريقة الاستلام أو التوصيل", confirm: "يتم التأكيد مع ZAVERRE", hotel: "الفندق أو السكن", airport: "المطار", other: "موقع آخر", continue: "المتابعة إلى WhatsApp", skip: "المتابعة دون تفاصيل",
   } : {
-    title: "Plan your enquiry", description: "Share your preferred timing for", saved: "Your enquiry is saved securely for the ZAVERRE team, then opened in WhatsApp with a tracking reference.", name: "Your name", phone: "WhatsApp number", email: "Email address", coupon: "First-booking coupon code", couponHint: "Present it during booking to apply the discount", optional: "Optional", pickup: "Preferred pickup date", returnDate: "Preferred return date", delivery: "Delivery or collection", confirm: "To confirm with ZAVERRE", hotel: "Hotel or residence", airport: "Airport", other: "Other location", continue: "CONTINUE TO WHATSAPP", skip: "CONTINUE WITHOUT DETAILS",
+    title: "Plan your enquiry", description: "Share your preferred timing for", saved: "Your enquiry is saved securely for the ZAVERRE team, then opened in WhatsApp with a tracking reference.", name: "Your name", phone: "WhatsApp number", email: "Email address", optional: "Optional", pickup: "Preferred pickup date", returnDate: "Preferred return date", delivery: "Delivery or collection", confirm: "To confirm with ZAVERRE", hotel: "Hotel or residence", airport: "Airport", other: "Other location", continue: "CONTINUE TO WHATSAPP", skip: "CONTINUE WITHOUT DETAILS",
   };
 
   useEffect(() => {
@@ -42,7 +41,6 @@ export function BookingIntentDialog({ open, onOpenChange, subject, whatsappNumbe
     setFullName("");
     setPhone("");
     setEmail("");
-    setCouponCode("");
   }, [open, subject?.label]);
 
   if (!subject) return null;
@@ -53,7 +51,6 @@ export function BookingIntentDialog({ open, onOpenChange, subject, whatsappNumbe
           pickupDate ? `Preferred pickup date: ${pickupDate}` : "Preferred pickup date: To confirm",
           returnDate ? `Preferred return date: ${returnDate}` : "Preferred return date: To confirm",
           `Delivery or collection preference: ${deliveryPreference}`,
-          couponCode.trim() ? `First-booking coupon code: ${couponCode.trim().toUpperCase()}` : "",
         ].join("\n")
       : "I will confirm my preferred dates and location with the team.";
     const popup = window.open("about:blank", "_blank", "noopener,noreferrer");
@@ -63,7 +60,6 @@ export function BookingIntentDialog({ open, onOpenChange, subject, whatsappNumbe
       fullName: fullName.trim() || "WhatsApp enquiry",
       phone: phone.trim() || undefined,
       email: email.trim() || undefined,
-      couponCode: couponCode.trim().toUpperCase() || undefined,
       pickupDate: pickupDate || undefined,
       returnDate: returnDate || undefined,
       pickupLocation: deliveryPreference,
@@ -104,7 +100,6 @@ export function BookingIntentDialog({ open, onOpenChange, subject, whatsappNumbe
           <label>{copy.phone}<input value={phone} onChange={(event) => setPhone(event.target.value)} placeholder={copy.optional} autoComplete="tel" inputMode="tel" /></label>
         </div>
         <label>{copy.email}<input type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder={copy.optional} autoComplete="email" /></label>
-        <label>{copy.coupon}<input value={couponCode} onChange={(event) => setCouponCode(event.target.value.toUpperCase())} placeholder={copy.optional} autoComplete="off" /><small>{copy.couponHint}</small></label>
         <div className="booking-intent-date-grid">
           <label>{copy.pickup}<input type="date" value={pickupDate} onChange={(event) => setPickupDate(event.target.value)} /></label>
           <label>{copy.returnDate}<input type="date" value={returnDate} min={pickupDate || undefined} onChange={(event) => setReturnDate(event.target.value)} /></label>

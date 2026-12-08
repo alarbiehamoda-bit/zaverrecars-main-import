@@ -1,4 +1,4 @@
-import { journalArticles, journalArticleArabic, rentalFaqs } from "@/config/homeContent";
+import { deliveryLocations, journalArticles, rentalFaqs } from "@/config/homeContent";
 import { useCmsContent } from "@/hooks/useCmsContent";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { ArrowUpRight, MapPin, ShieldCheck, Truck } from "lucide-react";
@@ -14,8 +14,6 @@ const deliveryLocationArabic: Record<string, string> = {
 
 export function DeliveryLocationsSection() {
   const { isArabic } = useLanguage();
-  const content = useCmsContent();
-  const deliveryLocations = content.deliveryLocations.locations;
   return (
     <section className="delivery-section" id="delivery" aria-labelledby="delivery-title">
       <div className="delivery-inner">
@@ -76,12 +74,12 @@ export function JournalPreviewSection() {
   const content = useCmsContent();
   const articles = content.data?.journal.length ? content.data.journal.map((item) => ({
     slug: item.slug,
-    eyebrow: isArabic ? journalArticleArabic[item.slug]?.eyebrow ?? item.eyebrow : item.eyebrow,
-    title: isArabic ? journalArticleArabic[item.slug]?.title ?? item.title : item.title,
-    summary: isArabic ? journalArticleArabic[item.slug]?.summary ?? item.summary : item.summary,
+    eyebrow: item.eyebrow,
+    title: item.title,
+    summary: item.summary,
     image: item.imageUrl,
-    imageAlt: isArabic ? journalArticleArabic[item.slug]?.imageAlt ?? item.imageAlt : item.imageAlt,
-  })) : journalArticles.map(item => isArabic && journalArticleArabic[item.slug] ? { ...item, ...journalArticleArabic[item.slug] } : item);
+    imageAlt: item.imageAlt,
+  })) : journalArticles;
   return (
     <section className="journal-preview-section" id="journal" aria-labelledby="journal-preview-title">
       <div className="journal-preview-inner">

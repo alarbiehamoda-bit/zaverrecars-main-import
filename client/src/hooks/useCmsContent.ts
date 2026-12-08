@@ -1,5 +1,4 @@
 import { contact as fallbackContact } from "@/config/contact";
-import { deliveryLocations as fallbackDeliveryLocationList } from "@/config/homeContent";
 import { trpc } from "@/lib/trpc";
 
 export type ManagedContact = typeof fallbackContact;
@@ -20,8 +19,6 @@ export type ManagedHomeVideo = {
   posterUrl: string;
 };
 
-export type ManagedDeliveryLocations = { locations: string[] };
-
 export const fallbackHomeHero: ManagedHomeHero = {
   kicker: "LUXURY CAR RENTAL",
   titleFirst: "Choose the car.",
@@ -36,10 +33,6 @@ export const fallbackHomeVideo: ManagedHomeVideo = {
   description: "Take a closer look at the presence, craft, and atmosphere behind every ZAVERRE arrival—before the road begins.",
   videoUrl: "",
   posterUrl: "",
-};
-
-export const fallbackDeliveryLocations: ManagedDeliveryLocations = {
-  locations: [...fallbackDeliveryLocationList],
 };
 
 function parseFeaturedVehicleKeys(value?: string) {
@@ -81,19 +74,6 @@ function parseHomeVideo(value?: string): ManagedHomeVideo {
   }
 }
 
-function parseDeliveryLocations(value?: string): ManagedDeliveryLocations {
-  if (!value) return fallbackDeliveryLocations;
-  try {
-    const parsed = JSON.parse(value) as Partial<ManagedDeliveryLocations>;
-    const locations = Array.isArray(parsed.locations)
-      ? parsed.locations.filter((item): item is string => typeof item === "string" && item.trim().length > 0).map(item => item.trim()).slice(0, 40)
-      : [];
-    return locations.length ? { locations } : fallbackDeliveryLocations;
-  } catch {
-    return fallbackDeliveryLocations;
-  }
-}
-
 export function whatsappHref(contact: ManagedContact, message: string) {
   return `https://wa.me/${contact.whatsappInternational}?text=${encodeURIComponent(message)}`;
 }
@@ -104,6 +84,5 @@ export function useCmsContent() {
   const homeHero = parseHomeHero(query.data?.settings.find((item) => item.settingKey === "homeHero")?.valueJson);
   const homeVideo = parseHomeVideo(query.data?.settings.find((item) => item.settingKey === "homeVideo")?.valueJson);
   const featuredVehicleKeys = parseFeaturedVehicleKeys(query.data?.settings.find((item) => item.settingKey === "homeFeaturedVehicles")?.valueJson);
-  const deliveryLocations = parseDeliveryLocations(query.data?.settings.find((item) => item.settingKey === "deliveryLocations")?.valueJson);
-  return { ...query, contact, homeHero, homeVideo, featuredVehicleKeys, deliveryLocations };
+  return { ...query, contact, homeHero, homeVideo, featuredVehicleKeys };
 }
