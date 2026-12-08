@@ -267,3 +267,45 @@ html[data-theme="light"] #root .site-footer .footer-brand > span { color: #0a9fd
   stroke: #d58a52 !important;
   filter: drop-shadow(0 1px 3px rgba(0, 0, 0, .35));
 }
+
+/* Delivery-only visual refresh: lighter champagne cards over a refined deep-teal gradient. */
+#root .delivery-section {
+  background: linear-gradient(135deg, #0b2230 0%, #123c4a 48%, #1c5960 100%) !important;
+  color: #fff4df !important;
+}
+#root .delivery-section .delivery-intro h2 {
+  color: #fff8e9 !important;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, .3);
+}
+#root .delivery-section .delivery-intro h2 em,
+#root .delivery-section .delivery-location-grid li span {
+  color: #e58a4b !important;
+  -webkit-text-fill-color: #e58a4b !important;
+}
+#root .delivery-section .delivery-intro > p:not(.eyebrow) {
+  color: #f5ead8 !important;
+}
+#root .delivery-section .delivery-policy {
+  background: linear-gradient(135deg, #f7e7c8 0%, #dfc18f 100%) !important;
+  border-color: rgba(255, 239, 201, .8) !important;
+  color: #183441 !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .2);
+}
+#root .delivery-section .delivery-policy :is(span, svg) {
+  color: #664431 !important;
+}
+#root .delivery-section .delivery-location-grid li {
+  background: linear-gradient(135deg, #f7ead3 0%, #d9bd91 100%) !important;
+  border-color: rgba(255, 247, 228, .82) !important;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, .22), inset 0 1px 0 rgba(255, 255, 255, .55);
+}
+#root .delivery-section .delivery-location-grid li span {
+  color: #273d44 !important;
+  -webkit-text-fill-color: #273d44 !important;
+  text-shadow: none !important;
+}
+#root .delivery-section .delivery-location-grid li svg {
+  color: #9a5b3b !important;
+  stroke: #9a5b3b !important;
+  filter: none;
+}
