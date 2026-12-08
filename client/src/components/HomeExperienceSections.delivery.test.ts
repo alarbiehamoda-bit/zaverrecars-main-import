@@ -13,12 +13,21 @@ describe("delivery presentation", () => {
   });
 
   it("locks the reference layout above legacy presentation rules", () => {
-    expect(section).toContain('className="delivery-section"');
+    expect(section).toContain('className="delivery-section delivery-faq-match"');
     expect(section).toContain("delivery-reference-intro");
     expect(section).toContain("delivery-reference-policy");
     expect(section).toContain("delivery-reference-card");
     expect(identityStyles).toContain("#root section.delivery-section");
     expect(identityStyles).toContain("#root section.delivery-section > .delivery-inner");
     expect(identityStyles).toContain("grid-template-columns: repeat(2, minmax(0, 1fr)) !important");
+  });
+
+  it("uses the same composition classes as the rental questions section", () => {
+    expect(section).toContain('className="delivery-section delivery-faq-match"');
+    expect(section).toContain("delivery-inner home-faq-inner");
+    expect(section).toContain("delivery-reference-intro home-faq-reference-intro");
+    expect(section).toContain("home-faq-reference-list");
+    expect(section).toContain("delivery-reference-card home-faq-reference-item");
+    expect(identityStyles).toContain("#root section.delivery-faq-match > .home-faq-inner");
   });
 });
