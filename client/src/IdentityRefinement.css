@@ -211,3 +211,32 @@ html[data-theme="light"] #root .site-footer .footer-brand > span { color: #0a9fd
   #root .detail-header .brand-lockup { min-height: 44px; pointer-events: none !important; touch-action: auto; z-index: 8; }
   #root .fleet-browse-page .master-vehicle-grid--vertical .master-vehicle-card { animation: none !important; opacity: 1 !important; transform: none !important; will-change: auto !important; }
 }
+
+/* Delivery-only palette correction: replace the low-contrast brown text with readable gold accents. */
+#root .delivery-section {
+  background: linear-gradient(145deg, #0b202c 0%, #102c3a 58%, #0a1c27 100%) !important;
+  color: #f5ead8 !important;
+}
+#root .delivery-section :is(.eyebrow, .delivery-intro h2 em) {
+  color: #f2c45f !important;
+  -webkit-text-fill-color: #f2c45f !important;
+  text-shadow: 0 1px 10px rgba(242, 196, 95, .2);
+}
+#root .delivery-section .delivery-intro h2 { color: #fff5df !important; }
+#root .delivery-section .delivery-intro > p:not(.eyebrow) {
+  color: #f1e8d8 !important;
+}
+#root .delivery-section .delivery-policy {
+  background: linear-gradient(135deg, #173b4a, #102b38) !important;
+  border-color: rgba(242, 196, 95, .58) !important;
+  color: #f4d47b !important;
+}
+#root .delivery-section .delivery-policy :is(span, svg) { color: #f4d47b !important; }
+#root .delivery-section .delivery-location-grid li {
+  background: linear-gradient(145deg, #173e4e, #102b38) !important;
+  border-color: rgba(242, 196, 95, .36) !important;
+}
+#root .delivery-section .delivery-location-grid li :is(span, svg) {
+  color: #f2c45f !important;
+  -webkit-text-fill-color: #f2c45f !important;
+}
