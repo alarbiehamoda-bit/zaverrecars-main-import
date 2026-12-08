@@ -1136,30 +1136,6 @@ html:not([data-theme="light"]) body {
   border-top: 1px solid rgba(232, 202, 150, .12);
 }
 
-#root .delivery-section {
-  background:
-    radial-gradient(circle at 88% 22%, rgba(211, 163, 107, .12), transparent 25%),
-    linear-gradient(135deg, #12191a, #0b0e0f 65%, #11100d) !important;
-  color: var(--zv-ivory) !important;
-}
-
-#root .delivery-section :is(h1, h2, h3, p, strong, span, small, li, label) {
-  color: inherit !important;
-}
-
-#root .delivery-section .delivery-intro > p:not(.eyebrow),
-#root .delivery-section .delivery-policy span,
-#root .delivery-section .delivery-location-grid li span {
-  color: var(--zv-copy) !important;
-}
-
-#root .delivery-section :is(.delivery-location-grid li, .delivery-policy) {
-  background: rgba(255,255,255,.035) !important;
-  border-color: rgba(232, 202, 150, .22) !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.04);
-}
-
-#root .delivery-section svg { color: var(--zv-champagne) !important; }
 #root .home-faq-list details { border-color: rgba(232, 202, 150, .22); }
 #root .home-faq-list summary { color: var(--zv-ivory); }
 #root .home-faq-answer { color: var(--zv-copy); }
@@ -1817,15 +1793,6 @@ html:not([data-theme="light"]) #root :is(.card-rate__value, .fleet-browse-count 
   --zv-copper: #d98958;
   --zv-gold-clear: #efc56d;
 }
-.delivery-intro h2, .home-faq-intro h2, .detail-section-heading h2 { color: var(--zv-ivory-clear) !important; text-shadow: 0 1px 18px rgba(0,0,0,.28); }
-.delivery-intro h2 em, .home-faq-intro h2 em { color: #efae78 !important; }
-.delivery-intro > p:not(.eyebrow), .home-faq-intro > p:not(.eyebrow), .detail-description { color: var(--zv-muted-clear) !important; }
-.delivery-policy, .home-faq-assurance { background: linear-gradient(135deg, #173b4a, #102b38) !important; border: 1px solid rgba(217,137,88,.52) !important; color: #e6f0eb !important; box-shadow: 0 12px 28px rgba(0,0,0,.18); }
-.delivery-policy svg, .home-faq-assurance svg { color: var(--zv-copper) !important; }
-.delivery-location-grid { gap: 12px !important; }
-.delivery-location-grid li { min-height: 76px; display: flex; align-items: center; gap: 12px; padding: 16px 17px !important; background: linear-gradient(145deg,#173b4a,#102936) !important; border: 1px solid rgba(159,199,199,.24) !important; border-radius: 18px !important; color: var(--zv-ivory-clear) !important; box-shadow: 0 12px 25px rgba(0,0,0,.16); }
-.delivery-location-grid li svg { flex: 0 0 auto; color: var(--zv-copper) !important; }
-.delivery-location-grid li span { color: #eff5ed !important; font-weight: 650; }
 .vehicle-card, .master-vehicle-card, .detail-related-master-card { border: 1px solid rgba(157,198,198,.26) !important; border-radius: 22px !important; overflow: hidden; background: linear-gradient(150deg,#122f3d,#0c2531) !important; box-shadow: 0 18px 36px rgba(0,0,0,.24) !important; }
 .vehicle-image-wrap { aspect-ratio: 1.56 / 1; }
 .vehicle-card-body { background: linear-gradient(180deg,rgba(18,47,61,.98),rgba(10,31,41,.98)) !important; }
@@ -1853,22 +1820,9 @@ html:not([data-theme="light"]) #root :is(.card-rate__value, .fleet-browse-count 
 .detail-price-panel p, .detail-price-duration span { color: #bdd2cf !important; }
 .detail-price-panel strong, .detail-rental-price b { color: var(--zv-gold-clear) !important; }
 @media (max-width: 640px) {
-  .delivery-location-grid { grid-template-columns: 1fr 1fr !important; }
-  .delivery-location-grid li { min-height: 68px; padding: 12px !important; font-size: .86rem; }
   .brand-filter-rail > a { min-width: 96px; min-height: 122px; }
   .vehicle-card-body { padding: 14px !important; }
   .card-actions { flex-direction: column; }
   .card-book, .card-details { width: 100%; justify-content: center; }
 }
 
-/* Arrival section contrast correction: secondary copy stays light and readable on the dark Dubai panel. */
-#root .delivery-section { background: linear-gradient(145deg, #0b202c 0%, #102c3a 58%, #0a1c27 100%) !important; color: #f5ead8 !important; }
-#root .delivery-section .delivery-intro > p:not(.eyebrow) { color: #e2eeeb !important; font-weight: 520; }
-#root .delivery-section .delivery-policy { color: #f1f7f2 !important; }
-#root .delivery-section .delivery-policy span { color: #f1f7f2 !important; }
-#root .delivery-section .delivery-location-grid li span { color: #f5eee2 !important; text-shadow: 0 1px 8px rgba(0,0,0,.18); }
-#root .delivery-section .delivery-location-grid li { background: linear-gradient(145deg,#173e4e,#102b38) !important; }
-@media (max-width: 680px) {
-  #root .delivery-section .delivery-intro > p:not(.eyebrow) { font-size: 14px !important; line-height: 1.85 !important; }
-  #root .delivery-section .delivery-policy span { font-size: 11px !important; line-height: 1.6 !important; }
-}
