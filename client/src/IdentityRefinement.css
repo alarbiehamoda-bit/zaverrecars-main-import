@@ -240,3 +240,16 @@ html[data-theme="light"] #root .site-footer .footer-brand > span { color: #0a9fd
   color: #f2c45f !important;
   -webkit-text-fill-color: #f2c45f !important;
 }
+
+/* Delivery-only final accent: orange copy, brown location pins. */
+#root .delivery-section .delivery-intro h2 em,
+#root .delivery-section .delivery-location-grid li span {
+  color: #ff8a3d !important;
+  -webkit-text-fill-color: #ff8a3d !important;
+  text-shadow: 0 1px 10px rgba(255, 138, 61, .2);
+}
+#root .delivery-section .delivery-location-grid li svg {
+  color: #8a5a43 !important;
+  stroke: #8a5a43 !important;
+  -webkit-text-fill-color: #8a5a43 !important;
+}
