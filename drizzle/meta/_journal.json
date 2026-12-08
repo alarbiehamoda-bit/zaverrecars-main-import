@@ -64,6 +64,20 @@
       "when": 1791162260802,
       "tag": "0008_loving_chronomancer",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "5",
+      "when": 1796595311572,
+      "tag": "0009_low_shinko_yamashiro",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "5",
+      "when": 1796710868597,
+      "tag": "0010_great_maestro",
+      "breakpoints": true
     }
   ]
 }

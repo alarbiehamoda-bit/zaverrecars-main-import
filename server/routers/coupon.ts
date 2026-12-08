@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { issueFirstBookingCoupon } from "../db";
+import { createAdminNotification, issueFirstBookingCoupon } from "../db";
 import { notifyOwner } from "../_core/notification";
 import { publicProcedure, router } from "../_core/trpc";
 
@@ -17,6 +17,17 @@ export const couponRouter = router({
         email: input.email || null,
       });
       if (result.status === "issued") {
+        try {
+          await createAdminNotification({
+            title: "تم إصدار كوبون أول حجز",
+            content: `${input.fullName} · ${result.couponCode}${input.phone ? ` · ${input.phone}` : ""}`,
+            type: "coupon",
+            priority: "normal",
+            actionUrl: "/admin/bookings",
+          });
+        } catch (error) {
+          console.warn("[coupon] admin notification failed after the coupon was issued", error);
+        }
         const notificationSent = await notifyOwner({
           title: "New 10% first-booking coupon",
           content: `${input.fullName} requested ${result.couponCode}. Phone: ${input.phone}${input.email ? ` · Email: ${input.email}` : ""}`,

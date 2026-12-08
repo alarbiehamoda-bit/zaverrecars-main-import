@@ -1,6 +1,7 @@
 import { z } from "zod";
 import {
   addAdminVehicleImage,
+  createAdminNotification,
   importAdminVehicleSheet,
   bulkUpdateAdminVehiclePrices,
   createBookingEnquiry,
@@ -76,6 +77,17 @@ export const vehicleRouter = router({
         utmContent: input.utmContent || null,
       });
       await recordAdminActivity({ actorUserId: null, action: "lead.created", subjectType: "lead", subjectKey: trackingId, detailsJson: JSON.stringify({ id, vehicleKey: input.vehicleKey, source: input.source }) });
+      try {
+        await createAdminNotification({
+          title: "طلب حجز جديد",
+          content: `${input.fullName} · ${input.vehicleKey}${input.phone ? ` · ${input.phone}` : ""} · ${trackingId}`,
+          type: "lead",
+          priority: "high",
+          actionUrl: "/admin/bookings",
+        });
+      } catch (error) {
+        console.warn("[booking] admin notification failed after the enquiry was saved", error);
+      }
       try {
         await notifyOwner({
           title: `New ZAVERRE lead · ${input.vehicleKey}`,

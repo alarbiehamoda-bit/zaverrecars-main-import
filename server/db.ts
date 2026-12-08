@@ -4,6 +4,7 @@ import {
   adminRoles,
   adminUserRoleAssignments,
   adminActivityLog,
+  adminNotifications,
   bookingEnquiries,
   contentSettings,
   firstBookingCoupons,
@@ -373,6 +374,39 @@ export async function recordAdminActivity(values: typeof adminActivityLog.$infer
   const db = await getDb();
   if (!db) throw new Error("Database is not available");
   await db.insert(adminActivityLog).values(values);
+}
+
+export async function createAdminNotification(values: typeof adminNotifications.$inferInsert) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  const result = await db.insert(adminNotifications).values(values);
+  return result[0].insertId;
+}
+
+export async function listAdminNotifications(options: { unreadOnly?: boolean; limit?: number } = {}) {
+  const db = await getDb();
+  if (!db) return { items: [], unreadCount: 0 };
+  const limit = Math.min(Math.max(options.limit ?? 50, 1), 100);
+  const whereClause = options.unreadOnly ? eq(adminNotifications.isRead, false) : undefined;
+  const [items, unreadRows] = await Promise.all([
+    db.select().from(adminNotifications).where(whereClause).orderBy(desc(adminNotifications.createdAt), desc(adminNotifications.id)).limit(limit),
+    db.select({ id: adminNotifications.id }).from(adminNotifications).where(eq(adminNotifications.isRead, false)),
+  ]);
+  return { items, unreadCount: unreadRows.length };
+}
+
+export async function markAdminNotificationRead(id: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  await db.update(adminNotifications).set({ isRead: true, readAt: new Date() }).where(eq(adminNotifications.id, id));
+  return { success: true } as const;
+}
+
+export async function markAllAdminNotificationsRead() {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  await db.update(adminNotifications).set({ isRead: true, readAt: new Date() }).where(eq(adminNotifications.isRead, false));
+  return { success: true } as const;
 }
 
 function parseCapabilities(value: string) {

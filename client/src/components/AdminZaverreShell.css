@@ -91,6 +91,20 @@
   color: #f6faf1;
   transform: translateX(2px);
 }
+.admin-notification-nav-badge {
+  align-items: center;
+  background: #d98958;
+  border: 1px solid rgba(255, 244, 220, .35);
+  border-radius: 999px;
+  color: #101b20;
+  display: inline-flex;
+  font-size: .62rem;
+  font-weight: 900;
+  justify-content: center;
+  line-height: 1;
+  min-width: 19px;
+  padding: 4px 5px;
+}
 .admin-zaverre-sidebar button:not([disabled]),
 .admin-zaverre-sidebar a {
   cursor: pointer;

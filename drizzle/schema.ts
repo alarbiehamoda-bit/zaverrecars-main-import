@@ -93,6 +93,7 @@ export const bookingEnquiries = mysqlTable("bookingEnquiries", {
   fullName: varchar("fullName", { length: 255 }).notNull(),
   phone: varchar("phone", { length: 80 }),
   email: varchar("email", { length: 320 }),
+  couponCode: varchar("couponCode", { length: 48 }),
   pickupDate: varchar("pickupDate", { length: 32 }),
   returnDate: varchar("returnDate", { length: 32 }),
   pickupLocation: varchar("pickupLocation", { length: 255 }),
@@ -124,6 +125,22 @@ export const adminActivityLog = mysqlTable("adminActivityLog", {
   detailsJson: text("detailsJson"),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
 });
+
+/** Persistent, admin-visible notifications for leads, coupons, system events, and custom messages. */
+export const adminNotifications = mysqlTable("adminNotifications", {
+  id: int("id").autoincrement().primaryKey(),
+  title: varchar("title", { length: 160 }).notNull(),
+  content: text("content").notNull(),
+  type: mysqlEnum("type", ["lead", "coupon", "system", "custom"]).default("system").notNull(),
+  priority: mysqlEnum("priority", ["low", "normal", "high"]).default("normal").notNull(),
+  actionUrl: varchar("actionUrl", { length: 512 }),
+  isRead: boolean("isRead").default(false).notNull(),
+  readAt: timestamp("readAt"),
+  createdByUserId: int("createdByUserId"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+}, (table) => [
+  index("adminNotifications_read_created_idx").on(table.isRead, table.createdAt),
+]);
 
 /** Small editable site-wide values such as contact channels and homepage copy. */
 export const contentSettings = mysqlTable("contentSettings", {
@@ -164,17 +181,23 @@ export const siteFaqEntries = mysqlTable("siteFaqEntries", {
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
 });
 
-/** One first-booking discount per normalized phone number. */
+/** One first-booking discount per normalized phone number or email address. */
 export const firstBookingCoupons = mysqlTable("firstBookingCoupons", {
   id: int("id").autoincrement().primaryKey(),
   fullName: varchar("fullName", { length: 255 }).notNull(),
   phone: varchar("phone", { length: 80 }).notNull(),
   phoneNormalized: varchar("phoneNormalized", { length: 32 }).notNull().unique(),
   email: varchar("email", { length: 320 }),
+  emailNormalized: varchar("emailNormalized", { length: 320 }),
   couponCode: varchar("couponCode", { length: 48 }).notNull().unique(),
   discountPercent: int("discountPercent").default(10).notNull(),
+  status: mysqlEnum("status", ["issued", "redeemed", "void"]).default("issued").notNull(),
+  usedAt: timestamp("usedAt"),
+  usedBookingId: int("usedBookingId"),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
-});
+}, (table) => [
+  index("firstBookingCoupons_email_idx").on(table.emailNormalized),
+]);
 
 /** Configurable administrator roles. Capability strings are evaluated only on the server. */
 export const adminRoles = mysqlTable("adminRoles", {
@@ -249,6 +272,7 @@ export type VehicleBrand = typeof vehicleBrands.$inferSelect;
 export type FirstBookingCoupon = typeof firstBookingCoupons.$inferSelect;
 export type BookingEnquiry = typeof bookingEnquiries.$inferSelect;
 export type AdminActivityLog = typeof adminActivityLog.$inferSelect;
+export type AdminNotification = typeof adminNotifications.$inferSelect;
 export type ContentSetting = typeof contentSettings.$inferSelect;
 export type JournalEntry = typeof journalEntries.$inferSelect;
 export type SiteFaqEntry = typeof siteFaqEntries.$inferSelect;

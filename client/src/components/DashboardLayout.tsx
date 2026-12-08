@@ -25,6 +25,7 @@ import { trpc } from "@/lib/trpc";
 import {
   CarFront,
   CircleDollarSign,
+  Bell,
   FileSpreadsheet,
   Inbox,
   LayoutDashboard,
@@ -50,6 +51,7 @@ const menuItems = [
   { icon: FileSpreadsheet, label: "استيراد الكتالوج", path: "/admin/import" },
   { icon: Tags, label: "إدارة العلامات", path: "/admin/brands" },
   { icon: Inbox, label: "صندوق الحجوزات", path: "/admin/bookings" },
+  { icon: Bell, label: "الإشعارات", path: "/admin/notifications" },
   { icon: Users, label: "الموقع العام", path: "/" },
 ];
 
@@ -152,6 +154,10 @@ function DashboardLayoutContent({
     refetchInterval: 60_000,
     retry: 1,
   });
+  const notificationSummary = trpc.notifications.admin.list.useQuery(
+    { unreadOnly: true, limit: 1 },
+    { refetchInterval: 30_000 },
+  );
   const isCollapsed = state === "collapsed";
   const [isResizing, setIsResizing] = useState(false);
   const sidebarRef = useRef<HTMLDivElement>(null);
@@ -262,7 +268,14 @@ function DashboardLayoutContent({
                         <item.icon
                           className={`h-4 w-4 ${isActive ? "text-primary" : ""}`}
                         />
-                        <span>{item.label}</span>
+                        <span className="flex min-w-0 flex-1 items-center justify-between gap-2">
+                          <span>{item.label}</span>
+                          {item.path === "/admin/notifications" && notificationSummary.data?.unreadCount ? (
+                            <span className="admin-notification-nav-badge" aria-label={`${notificationSummary.data.unreadCount} إشعارات غير مقروءة`}>
+                              {notificationSummary.data.unreadCount > 99 ? "99+" : notificationSummary.data.unreadCount}
+                            </span>
+                          ) : null}
+                        </span>
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
