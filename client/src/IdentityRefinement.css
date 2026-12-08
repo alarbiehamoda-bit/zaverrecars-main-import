@@ -370,3 +370,86 @@ html[data-theme="light"] #root .site-footer .footer-brand > span { color: #0a9fd
   color: #d58a52 !important;
   stroke: #d58a52 !important;
 }
+
+/* Delivery reference match: navy field, ivory title, gold rule, outlined notice and dark cards. */
+#root .delivery-section {
+  background: linear-gradient(145deg, #061f2a 0%, #0a3340 52%, #06212d 100%) !important;
+}
+#root .delivery-section .delivery-intro .eyebrow {
+  align-items: center;
+  color: #f3c34f !important;
+  display: flex;
+  gap: 20px;
+  letter-spacing: .16em;
+}
+#root .delivery-section .delivery-intro .eyebrow::after {
+  background: #f3c34f;
+  content: "";
+  display: block;
+  height: 2px;
+  max-width: 255px;
+  opacity: .95;
+  width: min(34vw, 255px);
+}
+#root .delivery-section .delivery-intro h2 {
+  color: #fffaf0 !important;
+  font-weight: 600 !important;
+}
+#root .delivery-section .delivery-intro h2 em {
+  color: #f3c34f !important;
+  -webkit-text-fill-color: #f3c34f !important;
+  font-weight: 600 !important;
+  text-shadow: 0 4px 16px rgba(243, 195, 79, .2) !important;
+}
+#root .delivery-section .delivery-intro > p:not(.eyebrow) {
+  color: #f5f7f2 !important;
+  font-size: clamp(15px, 1.6vw, 20px) !important;
+  line-height: 1.8 !important;
+}
+#root .delivery-section .delivery-policy {
+  align-items: center;
+  background: linear-gradient(135deg, rgba(19, 58, 68, .9), rgba(9, 39, 50, .92)) !important;
+  border: 2px solid #eab943 !important;
+  border-radius: 999px !important;
+  color: #fffaf0 !important;
+  min-height: 84px;
+  padding: 15px 28px !important;
+}
+#root .delivery-section .delivery-policy svg {
+  color: #f3c34f !important;
+  flex: 0 0 auto;
+}
+#root .delivery-section .delivery-policy span {
+  color: #fffaf0 !important;
+  -webkit-text-fill-color: #fffaf0 !important;
+  font-size: clamp(12px, 1.2vw, 16px);
+  font-weight: 850 !important;
+  letter-spacing: .04em;
+}
+#root .delivery-section .delivery-location-grid li,
+#root .delivery-section .delivery-location-grid li:is(:hover, :focus, :focus-visible, :active) {
+  background: linear-gradient(145deg, rgba(31, 66, 73, .96), rgba(13, 43, 53, .98)) !important;
+  border: 2px solid rgba(232, 187, 77, .82) !important;
+  border-radius: 28px !important;
+  min-height: 112px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 14px 28px rgba(0, 0, 0, .2) !important;
+}
+#root .delivery-section .delivery-location-grid li span {
+  color: #fffaf0 !important;
+  -webkit-text-fill-color: #fffaf0 !important;
+  font-size: clamp(16px, 1.65vw, 22px) !important;
+  font-weight: 800 !important;
+  text-shadow: none !important;
+}
+#root .delivery-section .delivery-location-grid li svg {
+  color: #f3c34f !important;
+  stroke: #f3c34f !important;
+  height: 31px;
+  width: 31px;
+}
+@media (max-width: 680px) {
+  #root .delivery-section .delivery-intro .eyebrow::after { width: min(30vw, 170px); }
+  #root .delivery-section .delivery-policy { border-radius: 24px !important; min-height: 94px; padding: 15px 18px !important; }
+  #root .delivery-section .delivery-location-grid li { border-radius: 24px !important; min-height: 92px; }
+  #root .delivery-section .delivery-location-grid li span { font-size: .92rem !important; }
+}
