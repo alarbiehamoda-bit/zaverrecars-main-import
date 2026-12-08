@@ -309,3 +309,24 @@ html[data-theme="light"] #root .site-footer .footer-brand > span { color: #0a9fd
   stroke: #9a5b3b !important;
   filter: none;
 }
+
+/* Delivery-only heading hierarchy: clear small labels, ivory main title, warm orange subtitle. */
+#root .delivery-section .eyebrow,
+#root .delivery-section .delivery-policy span,
+#root .delivery-section .delivery-location-grid li small {
+  color: #ffd166 !important;
+  -webkit-text-fill-color: #ffd166 !important;
+  font-weight: 850 !important;
+  text-shadow: 0 1px 8px rgba(255, 209, 102, .18);
+}
+#root .delivery-section .delivery-intro h2 {
+  color: #fff8e9 !important;
+  -webkit-text-fill-color: #fff8e9 !important;
+  font-weight: 600 !important;
+}
+#root .delivery-section .delivery-intro h2 em {
+  color: #ff9a4d !important;
+  -webkit-text-fill-color: #ff9a4d !important;
+  font-weight: 600 !important;
+  text-shadow: 0 2px 14px rgba(255, 154, 77, .24) !important;
+}
