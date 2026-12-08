@@ -60,17 +60,17 @@ export function RentalFaqSection() {
   const content = useCmsContent();
   const faqs = isArabic ? rentalFaqsArabic : (content.data?.faqs.length ? content.data.faqs : rentalFaqs);
   return (
-    <section className="home-faq-section" id="rental-faq" aria-labelledby="home-faq-title">
+    <section className="home-faq-section home-faq-reference" id="rental-faq" aria-labelledby="home-faq-title">
       <div className="home-faq-inner">
-        <div className="home-faq-intro">
-          <p className="eyebrow">{isArabic ? "أسئلة الإيجار" : "RENTAL QUESTIONS"}</p>
+        <div className="home-faq-intro home-faq-reference-intro">
+          <p className="eyebrow home-faq-reference-eyebrow"><span>{isArabic ? "أسئلة الإيجار" : "RENTAL QUESTIONS"}</span><i aria-hidden="true" /></p>
           <h2 id="home-faq-title">
             {isArabic ? <>التفاصيل.<br /><em>بكل سهولة.</em></> : <>The details.<br /><em>Without the friction.</em></>}
           </h2>
           <p>{isArabic ? "إجابات واضحة قبل إرسال طلبك، مع تأكيد ZAVERRE للشروط الخاصة بالسيارة المختارة." : "Clear initial answers before you submit a request, with ZAVERRE confirming the terms for the selected vehicle."}</p>
-          <div className="home-faq-assurance"><ShieldCheck size={18} /> {isArabic ? "شروط واضحة قبل تأكيد الحجز" : "Clear terms before booking confirmation"}</div>
+          <div className="home-faq-assurance home-faq-reference-assurance"><ShieldCheck size={24} /> <span>{isArabic ? "شروط واضحة قبل تأكيد الحجز" : "Clear terms before booking confirmation"}</span></div>
         </div>
-        <div className="home-faq-list">
+        <div className="home-faq-list home-faq-reference-list">
           {faqs.map((item) => (
             <details key={item.question}>
               <summary>{item.question}</summary>
